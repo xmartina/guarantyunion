@@ -49,8 +49,33 @@ $list_us_banks = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </div>
 
     <?php if($acct_stat === 'active'): ?>
-        <?php if($page['transfer'] == '1'): ?>
-            <?php if($row['transfer'] == '1'): ?>
+        <?php 
+        $kyc_status = strtolower($row['kyc_status'] ?? 'unsubmitted');
+        if ($kyc_status !== 'approved'): 
+        ?>
+            <div class="kyc-blocked-box" style="background:#ffffff; border-radius:24px; border:1px solid rgba(16,64,66,0.12); padding:48px 32px; text-align:center; box-shadow:0 12px 36px rgba(16,64,66,0.06); margin-top:20px;">
+                <div style="width:84px; height:84px; border-radius:50%; background:rgba(245,158,11,0.12); border:2px solid #f59e0b; color:#f59e0b; display:flex; align-items:center; justify-content:center; font-size:36px; margin:0 auto 20px;">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <h2 style="font-size:24px; font-weight:800; color:var(--primary); margin-bottom:10px;">Identity Verification (KYC) Required</h2>
+                <p style="color:var(--text-secondary); max-width:580px; margin:0 auto 24px; font-size:15px; line-height:1.6;">
+                    To protect your account and comply with federal financial regulations, you must complete your <strong>Identity Verification (KYC)</strong> before initiating wire transfers.
+                </p>
+                <div style="display:inline-flex; align-items:center; gap:10px; background:#f8faf9; padding:8px 18px; border-radius:100px; border:1px solid rgba(16,64,66,0.1); margin-bottom:28px;">
+                    <span style="font-size:13px; color:var(--text-secondary);">Your Verification Status:</span>
+                    <strong style="color:<?= $kyc_status === 'pending' ? '#f59e0b' : '#ef4444' ?>; text-transform:uppercase; font-size:13px;">
+                        <?= $kyc_status === 'pending' ? 'In Review' : ($kyc_status === 'rejected' ? 'Action Needed' : 'Not Started') ?>
+                    </strong>
+                </div>
+                <div>
+                    <a href="kyc.php" class="btn btn-primary" style="background:var(--primary); color:#fff; padding:14px 32px; border-radius:12px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:10px; box-shadow:0 8px 24px rgba(16,64,66,0.25);">
+                        <i class="fas fa-id-card-clip"></i> <?= $kyc_status === 'pending' ? 'View Verification Status' : 'Complete KYC Verification Now' ?>
+                    </a>
+                </div>
+            </div>
+        <?php else: ?>
+            <?php if($page['transfer'] == '1'): ?>
+                <?php if($row['transfer'] == '1'): ?>
 
                 <div class="transfer-form-container">
                     <div class="form-title">
@@ -204,6 +229,7 @@ $list_us_banks = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 </div>
                 <a href="mailto:<?=$page['url_email']?>" class="btn-contact">Contact Support</a>
             </div>
+        <?php endif; ?>
         <?php endif; ?>
     <?php else: ?>
         <div class="alert-custom alert-danger">

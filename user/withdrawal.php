@@ -15,7 +15,10 @@ if(isset($_POST['withdraw'])){
     $checkUser = $conn->query("SELECT * FROM users WHERE id='$user_id'");
     $result = $checkUser->fetch(PDO::FETCH_ASSOC);
 
-    if($amount <= 0){
+    $userKycStat = strtolower($row['kyc_status'] ?? 'unsubmitted');
+    if ($userKycStat !== 'approved') {
+        toast_alert('error', 'Identity Verification (KYC) is required before requesting withdrawals. Please complete KYC verification first.', 'KYC Required');
+    } elseif($amount <= 0){
         toast_alert('error', 'Please enter a valid withdrawal amount');
     } elseif($amount > $result['acct_balance']){
         toast_alert('error', 'Insufficient account balance');
@@ -74,6 +77,31 @@ if(isset($_POST['withdraw'])){
         </div>
 
         <?php if($acct_stat === 'active'): ?>
+        <?php 
+        $kyc_status = strtolower($row['kyc_status'] ?? 'unsubmitted');
+        if ($kyc_status !== 'approved'): 
+        ?>
+            <div class="kyc-blocked-box" style="background:#ffffff; border-radius:24px; border:1px solid rgba(16,64,66,0.12); padding:48px 32px; text-align:center; box-shadow:0 12px 36px rgba(16,64,66,0.06); margin-top:20px;">
+                <div style="width:84px; height:84px; border-radius:50%; background:rgba(245,158,11,0.12); border:2px solid #f59e0b; color:#f59e0b; display:flex; align-items:center; justify-content:center; font-size:36px; margin:0 auto 20px;">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <h2 style="font-size:24px; font-weight:800; color:var(--primary); margin-bottom:10px;">Identity Verification (KYC) Required</h2>
+                <p style="color:var(--text-secondary); max-width:580px; margin:0 auto 24px; font-size:15px; line-height:1.6;">
+                    Federal AML regulations require all account holders to complete <strong>Identity Verification (KYC)</strong> before requesting liquid balance disbursements or withdrawals.
+                </p>
+                <div style="display:inline-flex; align-items:center; gap:10px; background:#f8faf9; padding:8px 18px; border-radius:100px; border:1px solid rgba(16,64,66,0.1); margin-bottom:28px;">
+                    <span style="font-size:13px; color:var(--text-secondary);">Your Verification Status:</span>
+                    <strong style="color:<?= $kyc_status === 'pending' ? '#f59e0b' : '#ef4444' ?>; text-transform:uppercase; font-size:13px;">
+                        <?= $kyc_status === 'pending' ? 'In Review' : ($kyc_status === 'rejected' ? 'Action Needed' : 'Not Started') ?>
+                    </strong>
+                </div>
+                <div>
+                    <a href="kyc.php" class="btn btn-primary" style="background:var(--primary); color:#fff; padding:14px 32px; border-radius:12px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:10px; box-shadow:0 8px 24px rgba(16,64,66,0.25);">
+                        <i class="fas fa-id-card-clip"></i> <?= $kyc_status === 'pending' ? 'View Verification Status' : 'Complete KYC Verification Now' ?>
+                    </a>
+                </div>
+            </div>
+        <?php else: ?>
 
         <!-- Method Switcher Banner -->
         <div style="display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap;">
@@ -206,6 +234,7 @@ if(isset($_POST['withdraw'])){
             </div>
         </div>
 
+        <?php endif; ?>
         <?php else: ?>
         <div style="background: #fff; border-radius: 16px; padding: 35px; border-left: 5px solid #dc3545; box-shadow: 0 6px 20px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 20px;">
             <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(220, 53, 69, 0.1); color: #dc3545; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0;">

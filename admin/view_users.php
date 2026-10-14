@@ -213,6 +213,50 @@ if (isset($_POST['transfer'])) {
     exit;
 }
 
+if (isset($_POST['update_kyc_status'])) {
+    $newKycStatus = $_POST['kyc_status'] ?? 'unsubmitted';
+    $kycNotes = trim($_POST['kyc_notes'] ?? '');
+
+    $sql = "UPDATE users SET kyc_status=:kstatus, kyc_notes=:knotes, kyc_reviewed_at=NOW() WHERE id=:id";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([
+        ':kstatus' => $newKycStatus,
+        ':knotes'  => $kycNotes !== '' ? $kycNotes : NULL,
+        ':id'      => $id
+    ]);
+
+    // Also sync latest record in kyc_applications if present
+    try {
+        $kApp = $conn->prepare("UPDATE kyc_applications SET status=:kstatus, admin_remark=:remark, reviewed_at=NOW() WHERE user_id=:uid ORDER BY id DESC LIMIT 1");
+        $kApp->execute([
+            ':kstatus' => $newKycStatus,
+            ':remark'  => $kycNotes !== '' ? $kycNotes : NULL,
+            ':uid'     => $id
+        ]);
+    } catch (Exception $e) {}
+
+    // Send email alert to customer
+    try {
+        if (!empty($row['acct_email'])) {
+            $customerName = esc($row['firstname'] . ' ' . $row['lastname']);
+            if ($newKycStatus === 'approved') {
+                $subj = "[APPROVED] Identity Verification (KYC) Approved - " . ($pageTitle ?? WEB_TITLE);
+                $body = "<p>Dear {$customerName},</p><p>Your Identity Verification has been approved. You now have full transfer access.</p>";
+            } elseif ($newKycStatus === 'rejected') {
+                $subj = "[ACTION REQUIRED] Identity Verification Update - " . ($pageTitle ?? WEB_TITLE);
+                $body = "<p>Dear {$customerName},</p><p>Your verification was not approved. Reason: " . htmlspecialchars($kycNotes) . "</p><p>Please log in to re-submit clear documents.</p>";
+            }
+            if (isset($body) && isset($email_message) && is_object($email_message)) {
+                $email_message->send_mail($row['acct_email'], $body, $subj);
+            }
+        }
+    } catch (Exception $e) {}
+
+    toast_alert('success', 'User KYC status updated to ' . strtoupper($newKycStatus), 'KYC Updated');
+    header("Location:./view_users.php?id=" . $id);
+    exit;
+}
+
 ?>
 <!--  BEGIN CONTENT AREA  -->
 <div id="content" class="main-content">
@@ -456,6 +500,126 @@ if (isset($_POST['transfer'])) {
                                             </div>
                                         </div>
                                     </form>
+                                </div>
+
+                                <!-- KYC Identity Verification Management Panel -->
+                                <div class="col-xl-12 mt-4">
+                                    <div class="card" style="border:1.5px solid #104042; border-radius:12px; overflow:hidden; box-shadow:0 6px 18px rgba(16,64,66,0.08);">
+                                        <div class="card-header d-flex justify-content-between align-items-center" style="background:#104042; color:#fff;">
+                                            <h5 class="m-0 text-white"><i class="fas fa-id-card" style="color:#afff1a;"></i> Identity Verification (KYC) Dossier</h5>
+                                            <?php 
+                                            $uKyc = strtolower($row['kyc_status'] ?? 'unsubmitted');
+                                            if ($uKyc === 'approved'):
+                                            ?>
+                                                <span class="badge badge-success px-3 py-1" style="font-size:13px;"><i class="fas fa-check-circle"></i> VERIFIED &amp; APPROVED</span>
+                                            <?php elseif ($uKyc === 'pending'): ?>
+                                                <span class="badge badge-warning px-3 py-1" style="font-size:13px;"><i class="fas fa-clock"></i> PENDING COMPLIANCE REVIEW</span>
+                                            <?php elseif ($uKyc === 'rejected'): ?>
+                                                <span class="badge badge-danger px-3 py-1" style="font-size:13px;"><i class="fas fa-times-circle"></i> REJECTED / ACTION NEEDED</span>
+                                            <?php else: ?>
+                                                <span class="badge badge-secondary px-3 py-1" style="font-size:13px;"><i class="fas fa-circle-exclamation"></i> NOT SUBMITTED</span>
+                                            <?php endif; ?>
+                                        </div>
+
+                                        <div class="card-body p-4" style="background:#fff;">
+                                            <div class="row mb-4">
+                                                <div class="col-md-3 mb-2">
+                                                    <span class="text-muted d-block" style="font-size:12px; text-transform:uppercase; font-weight:700;">SSN / Tax Identification:</span>
+                                                    <strong style="font-size:16px; font-family:monospace; color:#104042;"><?= !empty($row['ssn']) && $row['ssn'] !== '0' && $row['ssn'] !== 'null' ? esc($row['ssn']) : 'Not Provided' ?></strong>
+                                                </div>
+                                                <div class="col-md-3 mb-2">
+                                                    <span class="text-muted d-block" style="font-size:12px; text-transform:uppercase; font-weight:700;">Submitted Date:</span>
+                                                    <strong><?= !empty($row['kyc_submitted_at']) ? date('M d, Y h:i A', strtotime($row['kyc_submitted_at'])) : 'N/A' ?></strong>
+                                                </div>
+                                                <div class="col-md-3 mb-2">
+                                                    <span class="text-muted d-block" style="font-size:12px; text-transform:uppercase; font-weight:700;">Reviewed Date:</span>
+                                                    <strong><?= !empty($row['kyc_reviewed_at']) ? date('M d, Y h:i A', strtotime($row['kyc_reviewed_at'])) : 'N/A' ?></strong>
+                                                </div>
+                                                <div class="col-md-3 mb-2">
+                                                    <a href="./kyc.php" class="btn btn-outline-primary btn-sm btn-block mt-2">
+                                                        <i class="fas fa-list"></i> View All KYC Queue
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                            <!-- Document Thumbnails -->
+                                            <div class="row mb-4">
+                                                <!-- Front ID -->
+                                                <div class="col-md-4 mb-3">
+                                                    <div style="border:1px solid #cbd5e1; border-radius:10px; padding:12px; background:#f8fafc; text-align:center;">
+                                                        <strong class="d-block mb-2" style="font-size:13px; color:#104042;"><i class="fas fa-id-card"></i> ID Card (Front)</strong>
+                                                        <?php if(!empty($row['frontID']) && $row['frontID'] !== 'null'): ?>
+                                                            <a href="../assets/idcard/<?= esc($row['frontID']) ?>" target="_blank">
+                                                                <img src="../assets/idcard/<?= esc($row['frontID']) ?>" alt="Front ID" style="max-height:160px; max-width:100%; border-radius:6px; object-fit:contain; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                                                            </a>
+                                                            <div class="mt-2"><small><a href="../assets/idcard/<?= esc($row['frontID']) ?>" target="_blank" class="text-primary font-weight-bold">View Full Size &rarr;</a></small></div>
+                                                        <?php else: ?>
+                                                            <p class="text-muted py-4 mb-0" style="font-size:13px;">No front ID uploaded</p>
+                                                        <?php endif; ?>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Back ID -->
+                                                <div class="col-md-4 mb-3">
+                                                    <div style="border:1px solid #cbd5e1; border-radius:10px; padding:12px; background:#f8fafc; text-align:center;">
+                                                        <strong class="d-block mb-2" style="font-size:13px; color:#104042;"><i class="fas fa-id-card"></i> ID Card (Back)</strong>
+                                                        <?php if(!empty($row['backID']) && $row['backID'] !== 'null'): ?>
+                                                            <a href="../assets/idcard/<?= esc($row['backID']) ?>" target="_blank">
+                                                                <img src="../assets/idcard/<?= esc($row['backID']) ?>" alt="Back ID" style="max-height:160px; max-width:100%; border-radius:6px; object-fit:contain; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                                                            </a>
+                                                            <div class="mt-2"><small><a href="../assets/idcard/<?= esc($row['backID']) ?>" target="_blank" class="text-primary font-weight-bold">View Full Size &rarr;</a></small></div>
+                                                        <?php else: ?>
+                                                            <p class="text-muted py-4 mb-0" style="font-size:13px;">No back ID uploaded</p>
+                                                        <?php endif; ?>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Live Selfie -->
+                                                <div class="col-md-4 mb-3">
+                                                    <div style="border:1px solid #cbd5e1; border-radius:10px; padding:12px; background:#f8fafc; text-align:center;">
+                                                        <strong class="d-block mb-2" style="font-size:13px; color:#104042;"><i class="fas fa-camera"></i> Live Passport Photo / Selfie</strong>
+                                                        <?php 
+                                                        $selfieFile = !empty($row['image']) && $row['image'] !== 'null' ? $row['image'] : '';
+                                                        $selfiePath = file_exists("../assets/idcard/" . $selfieFile) ? "../assets/idcard/" . $selfieFile : "../assets/profile/" . $selfieFile;
+                                                        ?>
+                                                        <?php if(!empty($selfieFile)): ?>
+                                                            <a href="<?= esc($selfiePath) ?>" target="_blank">
+                                                                <img src="<?= esc($selfiePath) ?>" alt="Selfie" style="max-height:160px; max-width:100%; border-radius:6px; object-fit:contain; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                                                            </a>
+                                                            <div class="mt-2"><small><a href="<?= esc($selfiePath) ?>" target="_blank" class="text-primary font-weight-bold">View Full Size &rarr;</a></small></div>
+                                                        <?php else: ?>
+                                                            <p class="text-muted py-4 mb-0" style="font-size:13px;">No selfie uploaded</p>
+                                                        <?php endif; ?>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Manual Approval / Rejection Controls -->
+                                            <form method="POST" style="background:#f1f5f9; padding:20px; border-radius:10px; border:1px solid #e2e8f0;">
+                                                <h6 style="font-weight:800; color:#104042; margin-bottom:14px;"><i class="fas fa-gavel"></i> Manual Compliance Decision</h6>
+                                                <div class="row align-items-end">
+                                                    <div class="col-md-4 mb-2">
+                                                        <label for="kyc_status" style="font-size:13px; font-weight:700;">Set KYC Verification Status:</label>
+                                                        <select name="kyc_status" id="kyc_status" class="form-control" required>
+                                                            <option value="approved" <?= ($row['kyc_status'] ?? '') === 'approved' ? 'selected' : '' ?>>APPROVED (Enable Transfers)</option>
+                                                            <option value="pending" <?= ($row['kyc_status'] ?? '') === 'pending' ? 'selected' : '' ?>>PENDING (Under Review)</option>
+                                                            <option value="rejected" <?= ($row['kyc_status'] ?? '') === 'rejected' ? 'selected' : '' ?>>REJECTED (Require Re-submission)</option>
+                                                            <option value="unsubmitted" <?= ($row['kyc_status'] ?? '') === 'unsubmitted' || empty($row['kyc_status']) ? 'selected' : '' ?>>UNSUBMITTED</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-5 mb-2">
+                                                        <label for="kyc_notes" style="font-size:13px; font-weight:700;">Officer Remark / Feedback:</label>
+                                                        <input type="text" name="kyc_notes" id="kyc_notes" class="form-control" placeholder="Optional notes or rejection reason" value="<?= esc($row['kyc_notes'] ?? '') ?>">
+                                                    </div>
+                                                    <div class="col-md-3 mb-2">
+                                                        <button type="submit" name="update_kyc_status" class="btn btn-primary btn-block" style="padding:10px;">
+                                                            <i class="fas fa-save"></i> Save Decision
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
                                 </div>
 
                             </div>

@@ -6,6 +6,8 @@ require_once('../session.php');
 require_once("../include/loginFunction.php");
 require_once("../include/userClass.php");
 require_once("../include/twilioController.php");
+require_once("../include/kycHelper.php");
+ensureKycSchema($conn);
 
 // Session timeout check (15 minutes)
 if(isset($_SESSION["name"])) {
@@ -277,6 +279,22 @@ if ($row['acct_currency'] === 'USD') {
                         <a href="../user/account-manager.php">
                             <span class="nav-icon"><i class="fas fa-user-tie"></i></span>
                             <span>Account Manager</span>
+                        </a>
+                    </li>
+                    <li class="<?php active('kyc.php');?>">
+                        <a href="../user/kyc.php">
+                            <span class="nav-icon"><i class="fas fa-id-card-clip"></i></span>
+                            <span>ID Verification</span>
+                            <?php 
+                                $sideKyc = strtolower($row['kyc_status'] ?? 'unsubmitted');
+                                if ($sideKyc === 'approved'):
+                            ?>
+                                <span style="margin-left:auto; font-size:10px; font-weight:800; background:rgba(16,185,129,0.15); color:#10b981; padding:2px 7px; border-radius:100px; border:1px solid rgba(16,185,129,0.3);"><i class="fas fa-check"></i> Verified</span>
+                            <?php elseif ($sideKyc === 'pending'): ?>
+                                <span style="margin-left:auto; font-size:10px; font-weight:800; background:rgba(245,158,11,0.15); color:#f59e0b; padding:2px 7px; border-radius:100px; border:1px solid rgba(245,158,11,0.3);">Review</span>
+                            <?php else: ?>
+                                <span style="margin-left:auto; font-size:10px; font-weight:800; background:rgba(239,68,68,0.15); color:#ef4444; padding:2px 7px; border-radius:100px; border:1px solid rgba(239,68,68,0.3);">Required</span>
+                            <?php endif; ?>
                         </a>
                     </li>
                     <li class="has-submenu">

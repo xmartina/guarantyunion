@@ -36,9 +36,19 @@ $data->execute();
 $row = $data->fetch(PDO::FETCH_ASSOC);
 $adminName = $row['firstname']." ".$row['lastname'];
 
+require_once("../include/kycHelper.php");
+ensureKycSchema($conn);
 
-
-
+// Count pending KYC applications
+$pending_kyc_count = 0;
+try {
+    $kycCountStmt = $conn->query("SELECT COUNT(*) FROM kyc_applications WHERE status = 'pending'");
+    if ($kycCountStmt) {
+        $pending_kyc_count = (int)$kycCountStmt->fetchColumn();
+    }
+} catch (Exception $e) {
+    $pending_kyc_count = 0;
+}
 ?>
 
 <!DOCTYPE html>
@@ -200,6 +210,21 @@ $adminName = $row['firstname']." ".$row['lastname'];
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </li>
 
+                <li class="menu">
+                    <a href="#kyc" data-active="false" class="menu-toggle">
+                        <div class="base-menu">
+                            <div class="base-icons">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shield"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            </div>
+                            <span>KYC Data</span>
+                            <?php if(!empty($pending_kyc_count) && $pending_kyc_count > 0): ?>
+                                <span class="badge badge-warning ml-1" style="font-size:10px; border-radius:10px; padding:2px 6px;"><?=$pending_kyc_count?></span>
+                            <?php endif; ?>
+                        </div>
+                    </a>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </li>
+
 
                 <li class="menu">
                     <a href="#transaction" data-active="false" class="menu-toggle">
@@ -264,6 +289,9 @@ $adminName = $row['firstname']." ".$row['lastname'];
                         <a href="./users.php"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-circle"><circle cx="12" cy="12" r="10"></circle></svg></span> All Users </a>
                     </li>
                     <li>
+                        <a href="./kyc.php"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shield"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span> KYC Applications <?php if(!empty($pending_kyc_count) && $pending_kyc_count > 0): ?><span class="badge badge-warning ml-1"><?=$pending_kyc_count?></span><?php endif; ?></a>
+                    </li>
+                    <li>
                         <a href="./reguser.php"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-circle"><circle cx="12" cy="12" r="10"></circle></svg></span> Create New Account </a>
                     </li>
 
@@ -272,6 +300,23 @@ $adminName = $row['firstname']." ".$row['lastname'];
                     </li>
                     <li>
                         <a href="./transfer.php"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-circle"><circle cx="12" cy="12" r="10"></circle></svg></span> Wire Transfer User </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="submenu" id="kyc">
+                <ul class="submenu-list" data-parent-element="#kyc">
+                    <li>
+                        <a href="./kyc.php"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-list"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3" y2="6"></line><line x1="3" y1="12" x2="3" y2="12"></line><line x1="3" y1="18" x2="3" y2="18"></line></svg></span> All Applications </a>
+                    </li>
+                    <li>
+                        <a href="./kyc.php?filter=pending"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span> Pending Review <?php if(!empty($pending_kyc_count) && $pending_kyc_count > 0): ?><span class="badge badge-warning ml-1"><?=$pending_kyc_count?></span><?php endif; ?></a>
+                    </li>
+                    <li>
+                        <a href="./kyc.php?filter=approved"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></span> Approved </a>
+                    </li>
+                    <li>
+                        <a href="./kyc.php?filter=rejected"><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x-circle"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg></span> Rejected / Action Needed </a>
                     </li>
                 </ul>
             </div>

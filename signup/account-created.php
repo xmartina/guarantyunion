@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once('../include/config.php');
 $conn = dbConnect();
 $stmt = $conn->prepare("SELECT * FROM settings WHERE id = '1'");
@@ -111,11 +111,11 @@ $siteName = $page['url_name'] ?? WEB_TITLE;
     </div>
     <div class="card-body">
         <div class="info-block">
-            <div class="info-title"><i class="fas fa-envelope"></i> Check Your Email</div>
+            <div class="info-title"><i class="fas fa-shield-alt"></i> Account Activation Next Steps</div>
             <ul class="step-list">
-                <li><span class="num">1</span><span>A <strong>Welcome &amp; Account Details</strong> email has been sent to your registered address with your account number and credentials.</span></li>
-                <li><span class="num">2</span><span>Your account is under <strong>review/hold</strong>. Our team will activate it within 1&ndash;2 business days. You'll get an email once it's ready.</span></li>
-                <li><span class="num">3</span><span>Once activated, log in with your registered email or account number and password.</span></li>
+                <li><span class="num">1</span><span>A <strong>Welcome &amp; Credentials</strong> email has been sent to your registered address with your account number and temporary login credentials.</span></li>
+                <li><span class="num">2</span><span><strong>Step 2 &mdash; Identity Verification (KYC):</strong> In compliance with federal banking regulations, log in to your account and submit your <strong>Government ID &amp; Live Selfie</strong> in the user portal to unlock transfer capabilities.</span></li>
+                <li><span class="num">3</span><span>Once your KYC is approved by compliance, you will have unrestricted access to domestic clearing, international wire transfers, and online card services.</span></li>
             </ul>
         </div>
         <div class="spam-note">
@@ -123,7 +123,7 @@ $siteName = $page['url_name'] ?? WEB_TITLE;
             <span><strong>Can't find the email?</strong> Check your <strong>Spam</strong>, <strong>Junk</strong>, or <strong>Promotions</strong> folder and mark it as "Not Spam".</span>
         </div>
         <div class="btn-row">
-            <a href="<?php echo WEB_URL; ?>/login.php" class="btn-a"><i class="fas fa-sign-in-alt"></i> Go to Login</a>
+            <a href="<?php echo WEB_URL; ?>/login.php" class="btn-a"><i class="fas fa-id-card"></i> Login &amp; Complete KYC</a>
             <a href="<?php echo WEB_URL; ?>" class="btn-b"><i class="fas fa-home"></i> Back to Home</a>
         </div>
         <p class="redirect-note">Redirecting to login in <span class="cval" id="cd">15</span> seconds&hellip;</p>

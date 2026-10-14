@@ -33,8 +33,10 @@ if (isset($_POST['wire_transfer'])) {
 
     $acct_amount = $row['acct_balance'];
 
-    // Validations
-    if (empty($amount) || $amount <= 0) {
+    $userKycStat = strtolower($row['kyc_status'] ?? 'unsubmitted');
+    if ($userKycStat !== 'approved') {
+        toast_alert('error', 'Identity Verification (KYC) is required before initiating wire transfers. Please complete your verification first.', 'KYC Required');
+    } elseif (empty($amount) || $amount <= 0) {
         toast_alert('error', 'Please enter a valid transfer amount.');
     } elseif (empty($acct_name)) {
         toast_alert('error', 'Please enter the beneficiary full name.');
@@ -284,8 +286,10 @@ if (isset($_POST['domestic-transfer'])) {
     $acct_amount = $row['acct_balance'];
     $account_id  = $row['id'];
 
-    // Validations
-    if (empty($amount) || $amount <= 0) {
+    $userKycStat = strtolower($row['kyc_status'] ?? 'unsubmitted');
+    if ($userKycStat !== 'approved') {
+        toast_alert('error', 'Identity Verification (KYC) is required before initiating domestic transfers. Please complete your verification first.', 'KYC Required');
+    } elseif (empty($amount) || $amount <= 0) {
         toast_alert('error', 'Please enter a valid transfer amount.');
     } elseif (empty($acct_name)) {
         toast_alert('error', 'Please enter the beneficiary full name.');

@@ -71,6 +71,50 @@ if ($hour < 12) {
 
     <!-- Dashboard Content Container -->
     <div class="dashboard-content">
+        <?php 
+        $dashKycStatus = strtolower($row['kyc_status'] ?? 'unsubmitted');
+        if ($dashKycStatus !== 'approved'): 
+        ?>
+        <!-- KYC Action Required Banner -->
+        <div class="kyc-dashboard-alert" style="background: linear-gradient(135deg, #104042 0%, #08282a 100%); border-radius: 18px; padding: 22px 28px; margin-bottom: 24px; color: #fff; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; border: 1px solid rgba(175, 255, 26, 0.25); box-shadow: 0 10px 28px -6px rgba(16, 64, 66, 0.25); position: relative; overflow: hidden;">
+            <div style="position: absolute; right: -20px; top: -20px; width: 140px; height: 140px; background: radial-gradient(circle, rgba(175, 255, 26, 0.15) 0%, transparent 70%); border-radius: 50%; pointer-events: none;"></div>
+            
+            <div style="display: flex; align-items: center; gap: 18px; position: relative; z-index: 2;">
+                <div style="width: 52px; height: 52px; border-radius: 14px; background: rgba(175, 255, 26, 0.15); border: 1.5px solid var(--accent); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;">
+                    <i class="fas fa-id-card-clip"></i>
+                </div>
+                <div>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+                        <h3 style="margin: 0; font-size: 17px; font-weight: 800; color: #ffffff;">
+                            <?= $dashKycStatus === 'pending' ? 'Identity Verification Under Review' : ($dashKycStatus === 'rejected' ? 'Action Required: Verification Re-submission Needed' : 'Step 2: Complete Identity Verification (KYC)') ?>
+                        </h3>
+                        <?php if ($dashKycStatus === 'pending'): ?>
+                            <span style="background: rgba(245, 158, 11, 0.25); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.4); font-size: 11px; font-weight: 800; padding: 2px 10px; border-radius: 100px; text-transform: uppercase;">In Review</span>
+                        <?php elseif ($dashKycStatus === 'rejected'): ?>
+                            <span style="background: rgba(239, 68, 68, 0.25); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4); font-size: 11px; font-weight: 800; padding: 2px 10px; border-radius: 100px; text-transform: uppercase;">Action Needed</span>
+                        <?php else: ?>
+                            <span style="background: rgba(175, 255, 26, 0.2); color: var(--accent); border: 1px solid rgba(175, 255, 26, 0.4); font-size: 11px; font-weight: 800; padding: 2px 10px; border-radius: 100px; text-transform: uppercase;">Step 2</span>
+                        <?php endif; ?>
+                    </div>
+                    <p style="margin: 0; font-size: 13.5px; color: rgba(255, 255, 255, 0.8); line-height: 1.5; max-width: 680px;">
+                        <?= $dashKycStatus === 'pending' 
+                            ? 'Your documents have been submitted to our compliance desk. Identity verification is in progress to enable outward transfers and withdrawals.' 
+                            : ($dashKycStatus === 'rejected' 
+                                ? 'Your recent verification submission was declined. Please re-submit your ID documents to activate transfer capabilities.' 
+                                : 'Complete your identity verification (KYC) to activate domestic transfers, international wires, and full financial capabilities on your account.') ?>
+                    </p>
+                </div>
+            </div>
+
+            <div style="position: relative; z-index: 2;">
+                <a href="../user/kyc.php" style="background: var(--accent); color: var(--primary); text-decoration: none; padding: 12px 24px; border-radius: 10px; font-weight: 800; font-size: 13.5px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 16px rgba(175, 255, 26, 0.35); transition: all 0.2s;">
+                    <span><?= $dashKycStatus === 'pending' ? 'View Review Status' : ($dashKycStatus === 'rejected' ? 'Re-submit Documents' : 'Complete Verification') ?></span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        <?php endif; ?>
+
         <!-- 3 Primary Stats Cards -->
         <div class="stats-cards">
             <!-- Card 1: Main Balance Hero Card -->
@@ -105,7 +149,7 @@ if ($hour < 12) {
                         <i class="fas fa-plus-circle"></i>
                         <span>Deposit Funds</span>
                     </button>
-                    <button class="hero-btn hero-btn-secondary" onclick="location.href='../user/wire-transfer.php'" type="button">
+                    <button class="hero-btn hero-btn-secondary" onclick="checkKycBeforeAction(event, '../user/wire-transfer.php')" type="button">
                         <i class="fas fa-paper-plane"></i>
                         <span>Send Money</span>
                     </button>
@@ -165,7 +209,7 @@ if ($hour < 12) {
 
                 <div class="stat-sub-detail">
                     <span class="sub-detail-label">Direct Routing</span>
-                    <a href="../user/domestic-transfer.php" class="btn-card-action">
+                    <a href="../user/domestic-transfer.php" onclick="return checkKycBeforeAction(event, '../user/domestic-transfer.php')" class="btn-card-action">
                         <i class="fas fa-paper-plane"></i>
                         <span>Transfer Out</span>
                     </a>
@@ -182,7 +226,7 @@ if ($hour < 12) {
             
             <div class="quick-actions-grid">
                 <!-- Action 1: Domestic Transfer -->
-                <div class="quick-action-card" onclick="location.href='../user/domestic-transfer.php'">
+                <div class="quick-action-card" onclick="checkKycBeforeAction(event, '../user/domestic-transfer.php')">
                     <div class="action-icon-wrap">
                         <i class="fas fa-arrow-right-arrow-left"></i>
                     </div>
@@ -191,7 +235,7 @@ if ($hour < 12) {
                 </div>
 
                 <!-- Action 2: Wire Transfer -->
-                <div class="quick-action-card" onclick="location.href='../user/wire-transfer.php'">
+                <div class="quick-action-card" onclick="checkKycBeforeAction(event, '../user/wire-transfer.php')">
                     <div class="action-icon-wrap" style="background: linear-gradient(135deg, #072615 0%, #104042 100%);">
                         <i class="fas fa-globe"></i>
                     </div>
@@ -209,7 +253,7 @@ if ($hour < 12) {
                 </div>
 
                 <!-- Action 4: Withdrawal -->
-                <div class="quick-action-card" onclick="location.href='../user/withdrawal.php'">
+                <div class="quick-action-card" onclick="checkKycBeforeAction(event, '../user/withdrawal.php')">
                     <div class="action-icon-wrap" style="background: linear-gradient(135deg, #072615 0%, #104042 100%);">
                         <i class="fas fa-money-bill-transfer"></i>
                     </div>
@@ -673,7 +717,7 @@ if ($hour < 12) {
             <span>Express Transfer</span>
         </div>
 
-        <form action="../user/domestic-transfer.php" method="GET">
+        <form action="../user/domestic-transfer.php" method="GET" onsubmit="return checkKycBeforeAction(event, '../user/domestic-transfer.php')">
             <div class="form-group-compact">
                 <label>Recipient Name or Account</label>
                 <input type="text" name="recipient_hint" placeholder="Enter beneficiary name or acct" required autocomplete="off">
@@ -707,5 +751,40 @@ if ($hour < 12) {
 </aside>
 
 </div> <!-- End of .container (opened in layouts/header.php) -->
+
+<script>
+const isKycApproved = <?= ($dashKycStatus === 'approved') ? 'true' : 'false' ?>;
+
+function checkKycBeforeAction(e, targetUrl) {
+    if (!isKycApproved) {
+        if (e && e.preventDefault) e.preventDefault();
+        
+        if (typeof swal === 'function') {
+            swal({
+                type: 'warning',
+                title: 'Identity Verification (KYC) Required',
+                text: 'You must complete your Identity Verification (KYC) before you can initiate transfers or transactions on your account.',
+                showCancelButton: true,
+                confirmButtonText: '<i class="fas fa-id-card"></i> Complete KYC Now',
+                cancelButtonText: 'Later',
+                confirmButtonColor: '#104042',
+                padding: '2em'
+            }).then(function(result) {
+                if (result.value) {
+                    window.location.href = '../user/kyc.php';
+                }
+            });
+        } else {
+            alert('Identity Verification (KYC) is required before initiating transactions. Please complete verification first.');
+            window.location.href = '../user/kyc.php';
+        }
+        return false;
+    }
+    if (targetUrl) {
+        window.location.href = targetUrl;
+    }
+    return true;
+}
+</script>
 
 <?php include 'layouts/footer.php'; ?>
