@@ -1,9 +1,9 @@
 <?php
 error_reporting(E_ALL);
 ini_set('display_errors', 0);
-define("WEB_TITLE","Finca Unity Bank Plc"); // Change Bank Name
-define("WEB_URL","https://fincaunitybank.com"); // Change No "/" Ending splash
-define("WEB_EMAIL","info@fincaunitybank.com"); // Change Your Website Email
+define("WEB_TITLE","Heritage Crown Credit Union"); // Change Bank Name
+define("WEB_URL","https://heritagecrowncu.com"); // Change No "/" Ending splash
+define("WEB_EMAIL","info@heritagecrowncu.com"); // Change Your Website Email
 
 if (!defined('BASE_PATH')) {
     define('BASE_PATH', dirname(__DIR__) . '/');
@@ -29,11 +29,11 @@ $siteAddress = "";
 // ─────────────────────────────────────────────────────────────────────────────
 // SMTP EMAIL SETTINGS — update these values to match your mail server / host
 // ─────────────────────────────────────────────────────────────────────────────
-define("SMTP_HOST", "mail.fincaunitybank.com");   // Your SMTP host / mail server
-define("SMTP_PORT", 465);                          // Port: 465 (SSL) | 587 (TLS)
-define("SMTP_USER", "info@fincaunitybank.com");    // SMTP login username / email
-define("SMTP_PASS", "GoPass10Curt@X");    // SMTP password — keep this private
-define("SMTP_ENC",  "ssl");                        // Encryption: "ssl" or "tls"
+define("SMTP_HOST", "mail.heritagecrowncu.com");   // Your SMTP host / mail server
+define("SMTP_PORT", 587);                          // Port: 465 (SSL) | 587 (TLS)
+define("SMTP_USER", "info@heritagecrowncu.com");    // SMTP login username / email
+define("SMTP_PASS", "Heritage1961");    // SMTP password — keep this private
+define("SMTP_ENC",  "tls");                        // Encryption: "ssl" or "tls"
 define("SMTP_FROM_NAME", WEB_TITLE);               // Sender display name (uses site name)
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -41,8 +41,8 @@ define("SMTP_FROM_NAME", WEB_TITLE);               // Sender display name (uses 
 // Get your free keys at: https://www.google.com/recaptcha/admin/create
 // Choose "reCAPTCHA v2 → I'm not a robot"
 // ─────────────────────────────────────────────────────────────────────────────
-define("RECAPTCHA_SITE_KEY",   "6LeXYOQtAAAAANjFG_joDzd9Q5L_eeWVrn4Y-e27");   // Public site key  (used in HTML)
-define("RECAPTCHA_SECRET_KEY", "6LeXYOQtAAAAALySp2E-8Yi8Gtfq_rDR-kADRpfC"); // Private secret key (used server-side)
+define("RECAPTCHA_SITE_KEY",   "6Lch4-4tAAAAANZTBcpBd_Dxf1HEuy-5kavUPtLP");   // Public site key  (used in HTML)
+define("RECAPTCHA_SECRET_KEY", "6Lch4-4tAAAAANOKNG3eWuDYBAJL9evdzBc_NiJk"); // Private secret key (used server-side)
 
 
 
@@ -67,9 +67,9 @@ function translator_script(){
 
 function dbConnect(){
     $servername = "localhost";
-    $username = "norwegia_fincaunitybank";//DATABASE USERNAME
-    $password = "fincaunitybank";//DATABASE PASSWORD
-    $database = "norwegia_fincaunitybank";//DATABASE NAME
+    $username = "zentroca_heritagecrowncu";//DATABASE USERNAME
+    $password = "heritagecrowncu";//DATABASE PASSWORD
+    $database = "zentroca_heritagecrowncu";//DATABASE NAME
     $dns = "mysql:host=$servername;dbname=$database";
 
     try {
