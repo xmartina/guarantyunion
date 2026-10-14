@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dashboard - Finca Unity Bank</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.png" />
+    
+    <!-- Core User Stylesheet -->
+    <link rel="stylesheet" href="user/style.css">
+
+    <!-- Standalone Portal Core Scripts -->
+    <script src="user/script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Mobile Header Bar -->
+        <header class="mobile-header">
+            <div class="mobile-brand">
+                <a href="../user/dashboard.php" class="mobile-logo-link">
+                    <img src="assets/img/logo.png" alt="Finca Unity Bank" class="brand-img-logo">
+                </a>
+            </div>
+
+            <div class="mobile-header-right">
+                <div class="mobile-user-capsule" onclick="location.href='../user/profile.php'">
+                    
+                        <img src="../assets/profile/<?=$row['image']?>" alt="Avatar" class="mobile-avatar-img">
+                    
+                        <div class="mobile-avatar-initials">
+                            <?=strtoupper(substr($row['firstname'], 0, 1) . substr($row['lastname'], 0, 1))?>
+                        </div>
+                    
+                </div>
+
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu" type="button">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Blur Overlay -->
+        <div class="mobile-overlay" id="mobile-overlay"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Mobile Drawer Close Button -->
+            <button class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close menu" type="button">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="sidebar-header">
+                <a href="../user/dashboard.php" class="brand-link">
+                    <div class="brand-emblem">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">Finca Unity Bank</span>
+                        <span class="brand-badge"><i class="fas fa-lock"></i> Client Portal</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- User Mini Profile Pill -->
+            <div class="sidebar-user-card">
+                <div class="user-avatar-wrap">
+                    
+                        <img src="../assets/profile/<?=$row['image']?>" alt="Avatar" class="user-avatar-img">
+                    
+                        <div class="user-avatar-initials">
+                            <?=strtoupper(substr($row['firstname'], 0, 1) . substr($row['lastname'], 0, 1))?>
+                        </div>
+                    
+                    <span class="status-indicator-dot dot-active"></span>
+                </div>
+                <div class="user-meta">
+                    <div class="user-display-name">Alexander Vance</div>
+                    <div class="user-acct-number" onclick="copyAccountNumber('482019828912')" title="Click to copy account number">
+                        <span id="sidebarAcctLabel">No: 482019828912</span>
+                        <i class="far fa-copy copy-icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu">
+                <div class="menu-section-title">CORE BANKING</div>
+                <ul class="menu-list">
+                    <li class="">
+                        <a href="../user/dashboard.php">
+                            <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="">
+                        <a href="../user/deposit.php">
+                            <span class="nav-icon"><i class="fas fa-wallet"></i></span>
+                            <span>Online Deposit</span>
+                        </a>
+                    </li>
+                    <li class="">
+                        <a href="../user/domestic-transfer.php">
+                            <span class="nav-icon"><i class="fas fa-arrow-right-arrow-left"></i></span>
+                            <span>Domestic Transfer</span>
+                        </a>
+                    </li>
+                    <li class="">
+                        <a href="../user/wire-transfer.php">
+                            <span class="nav-icon"><i class="fas fa-globe"></i></span>
+                            <span>Wire Transfer</span>
+                        </a>
+                    </li>
+                    <li class="">
+                        <a href="../user/card.php">
+                            <span class="nav-icon"><i class="fas fa-credit-card"></i></span>
+                            <span>Virtual Card</span>
+                        </a>
+                    </li>
+                    <li class="">
+                        <a href="../user/loan.php">
+                            <span class="nav-icon"><i class="fas fa-hand-holding-dollar"></i></span>
+                            <span>Loans & Mortgages</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="menu-section-title">TRANSACTIONS</div>
+                <ul class="menu-list">
+                    <li class="has-submenu">
+                        <a href="javascript:void(0);" class="submenu-toggle">
+                            <span class="nav-icon"><i class="fas fa-receipt"></i></span>
+                            <span>Transaction Logs</span>
+                            <i class="fas fa-chevron-right submenu-arrow"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="../user/credit-debit_transaction.php"><i class="fas fa-circle-dot sub-dot"></i> Credit / Debit</a></li>
+                            <li><a href="../user/wire-transaction.php"><i class="fas fa-circle-dot sub-dot"></i> Wire Transfers</a></li>
+                            <li><a href="../user/domestic-transaction.php"><i class="fas fa-circle-dot sub-dot"></i> Domestic Wires</a></li>
+                            <li><a href="../user/loan-transaction.php"><i class="fas fa-circle-dot sub-dot"></i> Loan History</a></li>
+                            <li><a href="../user/withdrawal-transaction.php"><i class="fas fa-circle-dot sub-dot"></i> All Withdrawals</a></li>
+                        </ul>
+                    </li>
+                    <li class="">
+                        <a href="../user/withdrawal.php">
+                            <span class="nav-icon"><i class="fas fa-money-bill-transfer"></i></span>
+                            <span>Withdrawal</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="menu-section-title">ACCOUNT & SERVICES</div>
+                <ul class="menu-list">
+                    <li class="">
+                        <a href="../user/account-manager.php">
+                            <span class="nav-icon"><i class="fas fa-user-tie"></i></span>
+                            <span>Account Manager</span>
+                        </a>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="javascript:void(0);" class="submenu-toggle">
+                            <span class="nav-icon"><i class="fas fa-gear"></i></span>
+                            <span>Settings</span>
+                            <i class="fas fa-chevron-right submenu-arrow"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="../user/profile.php"><i class="fas fa-circle-dot sub-dot"></i> View Profile</a></li>
+                            <li><a href="../user/edit-profile.php"><i class="fas fa-circle-dot sub-dot"></i> Account Settings</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Sidebar Security & Logout Footer -->
+            <div class="sidebar-footer">
+                <div class="security-chip">
+                    <i class="fas fa-shield-check"></i>
+                    <span>256-Bit SSL Encrypted</span>
+                </div>
+                <a href="../user/logout.php" class="sidebar-logout-btn">
+                    <i class="fas fa-power-off"></i>
+                    <span>Sign Out</span>
+                </a>
+            </div>
+        </aside>
+<main class="main-content">
+    <!-- Top Header Bar -->
+    <header class="dashboard-header">
+        <div class="dashboard-header-left">
+            <div style="display: flex; align-items: center; gap: 14px;">
+                <button class="dashboard-menu-toggle mobile-only-toggle" id="dashboard-menu-toggle" aria-label="Open sidebar menu" type="button">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div>
+                    <div class="header-greeting">
+                        <i class="fas fa-sun"></i>
+                        <span>Good Afternoon, Alexander</span>
+                        <span style="opacity: 0.4;">•</span>
+                        <span class="header-greeting-date">Wednesday, October 7, 2026</span>
+                    </div>
+                    <h1 class="dashboard-header-title">Banking Dashboard</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-header-right">
+            <!-- Search Bar -->
+            <div class="dashboard-search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search transactions, wires..." id="quickSearchInput" autocomplete="off">
+            </div>
+
+            <!-- Notifications -->
+            <button class="notification-bell-btn" title="System Notifications" onclick="location.href='../user/profile.php'" aria-label="Notifications">
+                <i class="far fa-bell"></i>
+                <span class="notification-badge-dot"></span>
+            </button>
+
+            <!-- User Profile Pill -->
+            <div class="header-profile-capsule" onclick="location.href='../user/profile.php'" title="View profile">
+                
+                    <img src="../assets/profile/<?=htmlspecialchars($row['image'])?>" alt="User avatar" class="header-avatar-img">
+                
+                    <div class="header-avatar-initials">
+                        <?=strtoupper(substr($row['firstname'] ?? 'U', 0, 1) . substr($row['lastname'] ?? 'B', 0, 1))?>
+                    </div>
+                
+                <span class="header-username">Alexander Vance</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Content Container -->
+    <div class="dashboard-content">
+        <!-- 3 Primary Stats Cards -->
+        <div class="stats-cards">
+            <!-- Card 1: Main Balance Hero Card -->
+            <div class="stat-card hero-balance">
+                <div class="card-top-row">
+                    <div class="stat-title">Total Account Balance</div>
+                    <button class="privacy-toggle-btn" id="toggleBalanceVisibility" title="Toggle balance privacy" type="button" aria-label="Toggle balance privacy">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+                
+                <div class="stat-amount privacy-maskable" data-original-val="$84,520.50">
+                    $84,520.50
+                </div>
+
+                <div class="stat-sub-detail">
+                    <span class="sub-detail-label">Available Liquid Funds</span>
+                    <span class="positive-amt privacy-maskable" data-original-val="$79,250.00">
+                        $79,250.00
+                    </span>
+                </div>
+
+                <div class="stat-sub-detail">
+                    <span class="sub-detail-label">Daily Transfer Limit Remaining</span>
+                    <span style="font-weight: 700; color: #ffffff;" class="privacy-maskable" data-original-val="$25,000.00">
+                        $25,000.00
+                    </span>
+                </div>
+
+                <div class="hero-balance-actions">
+                    <button class="hero-btn hero-btn-primary" onclick="location.href='../user/deposit.php'" type="button">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Deposit Funds</span>
+                    </button>
+                    <button class="hero-btn hero-btn-secondary" onclick="location.href='../user/wire-transfer.php'" type="button">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Send Money</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2: Loan Status Card -->
+            <div class="stat-card loan-stat">
+                <div class="card-top-row">
+                    <div class="stat-title">Active Loan Facility</div>
+                    <span class="badge-pill-status <?=isset($row['loan_status']) && $row['loan_status'] == 1 ? 'status-active' : 'status-inactive'?>">
+                        <i class="fas fa-circle" style="font-size: 7px;"></i>
+                        <?=isset($row['loan_status']) && $row['loan_status'] == 1 ? 'Active Facility' : 'No Active Loan'?>
+                    </span>
+                </div>
+
+                <div class="stat-amount privacy-maskable" data-original-val="<?=$currency . (isset($row['loan_balance']) ? number_format($row['loan_balance'], 2, '.', ',') : '0.00')?>">
+                    <?=$currency . (isset($row['loan_balance']) ? number_format($row['loan_balance'], 2, '.', ',') : '0.00')?>
+                </div>
+
+                <div class="stat-sub-detail">
+                    <span class="sub-detail-label">Financing Tier</span>
+                    <span style="font-weight: 600; color: var(--primary);">
+                        <?=isset($row['loan_status']) && $row['loan_status'] == 1 ? 'Approved Facility' : 'Up to $500,000.00'?>
+                    </span>
+                </div>
+
+                <div class="stat-sub-detail">
+                    <span class="sub-detail-label">Facility Access</span>
+                    <a href="../user/loan.php" class="btn-card-action">
+                        <span><?=isset($row['loan_status']) && $row['loan_status'] == 1 ? 'View Statement' : 'Apply for Loan'?></span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 3: Account Status & Tier Card -->
+            <div class="stat-card activity-stat">
+                <div class="card-top-row">
+                    <div class="stat-title">Account Tier & Status</div>
+                    <span class="badge-pill-status <?=$acct_stat === 'active' ? 'status-active' : 'status-inactive'?>">
+                        <i class="fas fa-shield-check"></i>
+                        ACTIVE
+                    </span>
+                </div>
+
+                <div class="stat-amount" style="font-size: 22px; color: var(--primary);">
+                    Premier Private Wealth
+                </div>
+
+                <div class="stat-sub-detail">
+                    <span class="sub-detail-label">Account Number</span>
+                    <span style="font-family: monospace; font-weight: 700; color: var(--primary); cursor: pointer;" onclick="copyAccountNumber('482019828912')" title="Click to copy account number">
+                        482019828912 <i class="far fa-copy" style="font-size: 11px; margin-left: 4px; color: var(--text-muted);"></i>
+                    </span>
+                </div>
+
+                <div class="stat-sub-detail">
+                    <span class="sub-detail-label">Direct Routing</span>
+                    <a href="../user/domestic-transfer.php" class="btn-card-action">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Transfer Out</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions Navigation Section -->
+        <section class="quick-actions-section">
+            <div class="section-header">
+                <h2>Quick Financial Actions</h2>
+                <span class="section-header-tag"><i class="fas fa-bolt"></i> Instant 24/7 Processing</span>
+            </div>
+            
+            <div class="quick-actions-grid">
+                <!-- Action 1: Domestic Transfer -->
+                <div class="quick-action-card" onclick="location.href='../user/domestic-transfer.php'">
+                    <div class="action-icon-wrap">
+                        <i class="fas fa-arrow-right-arrow-left"></i>
+                    </div>
+                    <div class="action-title">Domestic Transfer</div>
+                    <div class="action-hint">Local routing transfer</div>
+                </div>
+
+                <!-- Action 2: Wire Transfer -->
+                <div class="quick-action-card" onclick="location.href='../user/wire-transfer.php'">
+                    <div class="action-icon-wrap" style="background: linear-gradient(135deg, #072615 0%, #104042 100%);">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="action-title">Wire Transfer</div>
+                    <div class="action-hint">International SWIFT transfer</div>
+                </div>
+
+                <!-- Action 3: Deposit -->
+                <div class="quick-action-card" onclick="location.href='../user/deposit.php'">
+                    <div class="action-icon-wrap">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="action-title">Online Deposit</div>
+                    <div class="action-hint">Credit crypto or check funds</div>
+                </div>
+
+                <!-- Action 4: Withdrawal -->
+                <div class="quick-action-card" onclick="location.href='../user/withdrawal.php'">
+                    <div class="action-icon-wrap" style="background: linear-gradient(135deg, #072615 0%, #104042 100%);">
+                        <i class="fas fa-money-bill-transfer"></i>
+                    </div>
+                    <div class="action-title">Withdrawal</div>
+                    <div class="action-hint">Request external disbursement</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loan Management Widget -->
+        <section class="loan-section">
+            <div class="section-header">
+                <h2>Loan & Mortgage Summary</h2>
+                <a href="../user/loan.php" style="font-size: 13px; font-weight: 700; color: var(--primary);">
+                    Manage Loans <i class="fas fa-chevron-right" style="font-size: 11px;"></i>
+                </a>
+            </div>
+
+            <div class="loan-details">
+                
+<div class="loan-info">
+    <div class="loan-type">Commercial Facility Loan</div>
+    <div class="loan-amount privacy-maskable" data-original-val="$120,000.00">$120,000.00</div>
+    <div class="loan-progress">
+        <div class="progress-bar"><div class="progress" style="width: 65%;"></div></div>
+        <div class="progress-text"><span>65% Repaid</span><span class="privacy-maskable" data-original-val="$78,000.00 / $120,000.00">$78,000.00 / $120,000.00</span></div>
+    </div>
+    <div class="loan-details-row">
+        <div class="detail-item"><span class="detail-label">Next Payment</span><span class="detail-value privacy-maskable" data-original-val="$2,450.00">$2,450.00</span></div>
+        <div class="detail-item"><span class="detail-label">Payment Due Date</span><span class="detail-value">24 Oct 2026</span></div>
+        <div class="detail-item"><span class="detail-label">Fixed APR</span><span class="detail-value">4.25%</span></div>
+    </div>
+    <button class="btn-pay-loan" type="button"><i class="fas fa-credit-card"></i> <span>Make Loan Payment</span></button>
+</div>
+
+            </div>
+        </section>
+
+        <!-- Wire Transfer History Section -->
+        <section class="wire-transfer-section">
+            <div class="section-header">
+                <h2>Recent Wire Transfers</h2>
+                <a href="../user/wire-transaction.php" style="font-size: 13px; font-weight: 700; color: var(--primary);">
+                    All Wire Logs <i class="fas fa-chevron-right" style="font-size: 11px;"></i>
+                </a>
+            </div>
+
+            <div class="wire-transfer-list">
+                
+<div class="wire-transfer-item">
+    <div class="transfer-icon-pill">
+        <i class="fas fa-arrow-up-right-from-square"></i>
+    </div>
+    <div class="transfer-details-box">
+        <div class="transfer-bank-name">JPMorgan Chase &amp; Co.</div>
+        <div class="transfer-meta-row">
+            <span class="transfer-date-text">Oct 05, 2026</span>
+            <span class="transfer-meta-dot">•</span>
+            <span class="transfer-ref-tag">REF: WIRE-884219</span>
+        </div>
+    </div>
+    <div class="transfer-amt-box">
+        <div class="amt-val privacy-maskable" data-original-val="-$14,500.00">-$14,500.00</div>
+        <span class="status-badge completed">Completed</span>
+    </div>
+</div>
+<div class="wire-transfer-item">
+    <div class="transfer-icon-pill">
+        <i class="fas fa-arrow-up-right-from-square"></i>
+    </div>
+    <div class="transfer-details-box">
+        <div class="transfer-bank-name">Barclays Corporate Bank UK</div>
+        <div class="transfer-meta-row">
+            <span class="transfer-date-text">Sep 28, 2026</span>
+            <span class="transfer-meta-dot">•</span>
+            <span class="transfer-ref-tag">REF: WIRE-879102</span>
+        </div>
+    </div>
+    <div class="transfer-amt-box">
+        <div class="amt-val privacy-maskable" data-original-val="-$8,200.00">-$8,200.00</div>
+        <span class="status-badge completed">Completed</span>
+    </div>
+</div>
+<div class="wire-transfer-item">
+    <div class="transfer-icon-pill">
+        <i class="fas fa-arrow-up-right-from-square"></i>
+    </div>
+    <div class="transfer-details-box">
+        <div class="transfer-bank-name">Deutsche Bank AG Frankfurt</div>
+        <div class="transfer-meta-row">
+            <span class="transfer-date-text">Sep 19, 2026</span>
+            <span class="transfer-meta-dot">•</span>
+            <span class="transfer-ref-tag">REF: WIRE-865190</span>
+        </div>
+    </div>
+    <div class="transfer-amt-box">
+        <div class="amt-val privacy-maskable" data-original-val="-$25,000.00">-$25,000.00</div>
+        <span class="status-badge pending">Pending</span>
+    </div>
+</div>
+
+            </div>
+
+            <div class="view-all-transfers">
+                <button class="btn-view-all" onclick="location.href='../user/wire-transaction.php'" type="button">
+                    <span>View Comprehensive Transfer Ledger</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- General Transactions Ledger Table -->
+        <section class="transactions-section">
+            <div class="section-header">
+                <h2>Recent Account Transactions</h2>
+                <a href="../user/credit-debit_transaction.php" style="font-size: 13px; font-weight: 700; color: var(--primary);">
+                    Full Statement <i class="fas fa-chevron-right" style="font-size: 11px;"></i>
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Party / Beneficiary</th>
+                            <th>Reference Code</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Method</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+<tr>
+    <td><div class="table-user-cell"><div class="table-avatar-initials">M</div><span class="table-party-name">Morgan Stanley Fund</span></div></td>
+    <td><span class="table-ref-code">TXN-90218</span></td>
+    <td class="table-amt-cell positive"><span class="privacy-maskable" data-original-val="+$25,000.00">+$25,000.00</span></td>
+    <td><span class="status-badge completed">Completed</span></td>
+</tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Right Information & Intelligence Sidebar -->
+<aside class="right-sidebar">
+    <!-- Liquid Balance Widget -->
+    <div class="balance-widget-card">
+        <div class="balance-widget-label">Total Liquid Capital</div>
+        <div class="balance-widget-amount privacy-maskable" data-original-val="$84,520.50">
+            $84,520.50
+        </div>
+        <div class="balance-widget-actions">
+            <button class="btn-send" onclick="location.href='../user/domestic-transfer.php'" type="button">
+                <i class="fas fa-paper-plane"></i>
+                <span>Send Money</span>
+            </button>
+            <button class="btn-withdraw" onclick="location.href='../user/withdrawal.php'" type="button">
+                <i class="fas fa-wallet"></i>
+                <span>Withdraw</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Virtual Cards Widget -->
+    <div class="cards-section">
+        <div class="section-header" style="margin-bottom: 14px;">
+            <h3 style="font-size: 16px; margin: 0; color: var(--primary);">Virtual Debit Card</h3>
+            <a href="../user/card.php" style="font-size: 12px; font-weight: 700; color: var(--primary);">
+                Manage <i class="fas fa-chevron-right" style="font-size: 10px;"></i>
+            </a>
+        </div>
+
+        
+<div class="credit-card">
+    <div class="card-network"><div class="card-emv-chip"></div><div class="card-contactless"><i class="fas fa-wifi"></i></div></div>
+    <div class="card-number">4820 1982 7712 8842</div>
+    <div class="card-details">
+        <div class="card-holder"><span>Cardholder</span><span>ALEXANDER VANCE</span></div>
+        <div class="card-expiry"><span>Expires</span><span>10/29</span></div>
+        <div><i class="fab fa-cc-mastercard" style="font-size: 26px; color: #ffffff;"></i></div>
+    </div>
+</div>
+
+
+        <!-- Card Requests Status -->
+        <div class="card-requests" style="margin-top: 18px;">
+            <div style="font-size: 12.5px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">Card Request Status</div>
+            
+            <div class="request-item">
+                <div class="request-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <div class="request-details">
+                    <div class="request-type">Instant Virtual Card</div>
+                    <div class="request-status"><?=$statusText?></div>
+                </div>
+                <div style="font-size: 11px; color: var(--text-muted);">
+                    <?=date('M d', strtotime($request['created_at'] ?? 'now'))?>
+                </div>
+            </div>
+            
+            <div class="request-item">
+                <div class="request-icon">
+                    <i class="fas fa-check" style="color: var(--success);"></i>
+                </div>
+                <div class="request-details">
+                    <div class="request-type">Standard Tier Card</div>
+                    <div class="request-status" style="color: var(--success); font-weight: 600;">Eligible for Instant Activation</div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Messages & Notices Section -->
+    <div class="messages-section">
+        <div class="section-header" style="margin-bottom: 12px;">
+            <h3 style="font-size: 16px; margin: 0; color: var(--primary);">Bank Notifications</h3>
+        </div>
+        <div class="message-list">
+            
+<div class="message-item unread">
+    <div class="message-avatar-wrap"><i class="fas fa-shield-halved"></i></div>
+    <div class="message-content">
+        <div class="message-top-row"><span class="message-sender">Security Center</span><span class="message-time">10:45 AM</span></div>
+        <div class="message-preview">New device login authenticated from New York, US...</div>
+    </div>
+</div>
+
+</div></div></aside>
+
+
+</div> <!-- End container -->
+    <!-- Floating Mobile Bottom Navigation Dock -->
+    <nav class="mobile-bottom-nav">
+        <a href="../user/dashboard.php" class="mobile-nav-item ">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="../user/wire-transfer.php" class="mobile-nav-item ">
+            <i class="fas fa-exchange-alt"></i>
+            <span>Transfer</span>
+        </a>
+        <a href="../user/deposit.php" class="mobile-nav-item ">
+            <i class="fas fa-wallet"></i>
+            <span>Deposit</span>
+        </a>
+        <a href="../user/card.php" class="mobile-nav-item ">
+            <i class="fas fa-credit-card"></i>
+            <span>Card</span>
+        </a>
+        <a href="../user/profile.php" class="mobile-nav-item ">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- Core Scripts -->
+    <script src="assets/js/libs/jquery-3.1.1.min.js"></script>
+    <script src="bootstrap/js/popper.min.js"></script>
+    <script src="bootstrap/js/bootstrap.min.js"></script>
+    <script src="plugins/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="user/script.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            try {
+                if (typeof App !== 'undefined' && App.init) {
+                    App.init();
+                }
+            } catch (err) {
+                console.warn('App.init notice:', err);
+            }
+        });
+    </script>
+
+    
+</body>
+</html>
