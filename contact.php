@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 if (!defined('WEB_TITLE')) { require_once __DIR__ . '/include/config.php'; }
 $pageName = "Contact";
 require_once __DIR__ . '/layout/front_header.php';
@@ -22,11 +22,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
                 </span>
 
                 <h1 class="fub-title-hero">
-                    Weâ€™re Here for You, <span>Every Minute of Every Day</span>
+                    We’re Here for You, <span>Every Minute of Every Day</span>
                 </h1>
 
                 <p class="fub-subtitle" style="margin-bottom: 32px;">
-                    Connect directly with licensed banking officers, corporate treasury consultants, and security specialists. No automated robotic loops â€” speak with knowledgeable professionals.
+                    Connect directly with licensed banking officers, corporate treasury consultants, and security specialists. No automated robotic loops — speak with knowledgeable professionals.
                 </p>
 
                 <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 36px;">
@@ -122,7 +122,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
             <p style="color: var(--c-text-muted); font-size: 0.88rem; margin-bottom: 14px;">
                 Suspect unauthorized activity? Freeze all cards instantly.
             </p>
-            <a href="login.php" class="fub-btn fub-btn-sm fub-btn-outline" style="border-color: #EF4444; color: #EF4444;">
+            <a href="member-portal.php" class="fub-btn fub-btn-sm fub-btn-outline" style="border-color: #EF4444; color: #EF4444;">
                 <i class="fa-solid fa-lock"></i> Freeze in App
             </a>
         </div>

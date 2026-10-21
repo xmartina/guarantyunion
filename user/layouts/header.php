@@ -20,7 +20,7 @@ if(isset($_SESSION["name"])) {
 
 // Redirect if not logged in
 if(empty($_SESSION['acct_no'])) {
-    header("location:../login.php");
+    header("location:../member-portal.php");
     exit;
 }
 

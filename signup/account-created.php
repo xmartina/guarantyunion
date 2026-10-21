@@ -123,7 +123,7 @@ $siteName = $page['url_name'] ?? WEB_TITLE;
             <span><strong>Can't find the email?</strong> Check your <strong>Spam</strong>, <strong>Junk</strong>, or <strong>Promotions</strong> folder and mark it as "Not Spam".</span>
         </div>
         <div class="btn-row">
-            <a href="<?php echo WEB_URL; ?>/login.php" class="btn-a"><i class="fas fa-id-card"></i> Login &amp; Complete KYC</a>
+            <a href="<?php echo WEB_URL; ?>/member-portal.php" class="btn-a"><i class="fas fa-id-card"></i> Login &amp; Complete KYC</a>
             <a href="<?php echo WEB_URL; ?>" class="btn-b"><i class="fas fa-home"></i> Back to Home</a>
         </div>
         <p class="redirect-note">Redirecting to login in <span class="cval" id="cd">15</span> seconds&hellip;</p>
@@ -131,9 +131,10 @@ $siteName = $page['url_name'] ?? WEB_TITLE;
 </div>
 <script>
 var s = 15, el = document.getElementById('cd');
-var t = setInterval(function(){ s--; if(el) el.textContent=s; if(s<=0){ clearInterval(t); window.location.href='<?php echo WEB_URL; ?>/login.php'; } }, 1000);
+var t = setInterval(function(){ s--; if(el) el.textContent=s; if(s<=0){ clearInterval(t); window.location.href='<?php echo WEB_URL; ?>/member-portal.php'; } }, 1000);
 </script>
 <?php if(function_exists('support_plugin')) support_plugin(); ?>
 <?php if(function_exists('translator_script')) translator_script(); ?>
 </body>
 </html>
+

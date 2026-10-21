@@ -31,7 +31,7 @@ require_once ("../include/twilioController.php");
 
 
 if(!$_SESSION['acct_no']) {
-    header("location:../login.php");
+    header("location:../member-portal.php");
     exit;
 }
 
@@ -699,3 +699,4 @@ if ($row['acct_currency'] === 'USD') {
 
         </div>
         <!--  END SIDEBAR  -->
+

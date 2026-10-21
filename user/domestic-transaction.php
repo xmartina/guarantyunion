@@ -4,7 +4,7 @@ include_once("layouts/header.php");
 $acct_id = userDetails('id');
 
 if (!$_SESSION['acct_no']) {
-    header("location:../login.php");
+    header("location:../member-portal.php");
     die;
 }
 
@@ -163,3 +163,4 @@ document.addEventListener('DOMContentLoaded', function() {
 <?php
 include_once("layouts/footer.php");
 ?>
+

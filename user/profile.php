@@ -5,7 +5,7 @@ require_once("../include/config.php");
 require_once("../include/userFunction.php");
 
 if (!$_SESSION['acct_no']) {
-    header("location:../login.php");
+    header("location:../member-portal.php");
     die;
 }
 ?>
@@ -190,3 +190,4 @@ if (!$_SESSION['acct_no']) {
 <?php
 include_once("layouts/footer.php");
 ?>
+

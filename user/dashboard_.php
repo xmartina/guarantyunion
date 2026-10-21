@@ -3,7 +3,7 @@ $pageName = "Dashboard";
 include_once("layouts/header.php");
 //include_once("../include/userFunction.php");
 if(!$_SESSION['acct_no']) {
-    header("location:../login.php");
+    header("location:../member-portal.php");
     die;
 }
 if(@!$_COOKIE['firstVisit']){
@@ -870,3 +870,4 @@ unset($_SESSION['wire_transfer'], $_SESSION['dom_transfer']);
 <?php
 include_once('layouts/footer.php');
 ?>
+

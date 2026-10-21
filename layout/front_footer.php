@@ -79,7 +79,7 @@ $siteAddress = isset($siteAddress) ? $siteAddress : "100 Financial Plaza, Wall S
                         <li><a href="about.php"><i class="fa-solid fa-angle-right"></i> About <?= htmlspecialchars($siteName) ?></a></li>
                         <li><a href="contact.php"><i class="fa-solid fa-angle-right"></i> Contact Concierge</a></li>
                         <li><a href="legal.php"><i class="fa-solid fa-angle-right"></i> Legal & Compliance</a></li>
-                        <li><a href="login.php"><i class="fa-solid fa-angle-right"></i> Online Banking Login</a></li>
+                        <li><a href="member-portal.php"><i class="fa-solid fa-angle-right"></i> Online Banking Login</a></li>
                         <li><a href="signup.php"><i class="fa-solid fa-angle-right"></i> Open New Account</a></li>
                     </ul>
                 </div>

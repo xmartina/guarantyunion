@@ -104,6 +104,24 @@ if (isset($_POST['submit_kyc'])) {
                     error_log("KYC admin email notice: " . $emEx->getMessage());
                 }
 
+                // Notify user that their KYC documents have been received
+                try {
+                    $userKycSubj = "[KYC RECEIVED] Identity Verification Submitted — " . ($pageTitle ?? WEB_TITLE);
+                    $userKycMsg = "<p>Dear <strong>" . htmlspecialchars($fullName) . "</strong>,</p>"
+                        . "<p>Thank you for submitting your Identity Verification (KYC) documents to <strong>" . WEB_TITLE . "</strong>.</p>"
+                        . "<p>Your documents have been successfully received and are currently <strong>under review</strong> by our compliance team. You will be notified by email once the review is complete — typically within 1–3 business days.</p>"
+                        . "<p><strong>What you submitted:</strong><br>"
+                        . "Document Type: " . htmlspecialchars($idType) . "<br>"
+                        . "Legal Name on ID: " . htmlspecialchars($fullName) . "</p>"
+                        . "<p>If you have any questions, please contact our support team.</p>"
+                        . "<p><a href='" . WEB_URL . "/user/kyc.php' style='background:#104042;color:#fff;padding:10px 20px;text-decoration:none;border-radius:6px;display:inline-block;'>View Verification Status</a></p>";
+                    if (isset($email_message) && is_object($email_message) && !empty($row['acct_email'])) {
+                        $email_message->send_mail($row['acct_email'], $userKycMsg, $userKycSubj);
+                    }
+                } catch (Exception $emEx) {
+                    error_log("KYC user confirmation email notice: " . $emEx->getMessage());
+                }
+
                 $submitSuccess = true;
                 $kyc_status = 'pending';
                 // Refresh latest record

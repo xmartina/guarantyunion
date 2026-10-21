@@ -16,7 +16,7 @@ $siteFavicon = "assets/img/favicon.png";
 
 // Auth guard
 if (empty($_SESSION['login'])) {
-    header("Location: ./login.php");
+    header("Location: ./member-portal.php");
     exit;
 }
 if (!empty($_SESSION['acct_no'])) {
@@ -30,7 +30,7 @@ $stmt->execute([':acct_no' => $_SESSION['login']]);
 $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$row) {
-    header("Location: ./login.php");
+    header("Location: ./member-portal.php");
     exit;
 }
 
@@ -518,7 +518,7 @@ if (isset($_POST['pin_submit'])) {
                 </button>
 
                 <div class="pin-footer-links">
-                    <a href="login.php">
+                    <a href="member-portal.php">
                         <i class="fa-solid fa-arrow-left"></i> Switch Account
                     </a>
                     <a href="tel:<?= preg_replace('/[^0-9+]/', '', $sitePhone) ?>">
@@ -625,3 +625,5 @@ if (isset($_POST['pin_submit'])) {
     </script>
 </body>
 </html>
+
+

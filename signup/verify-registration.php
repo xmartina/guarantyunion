@@ -1015,7 +1015,7 @@ if(isset($_POST['regSubmit'])){
 
         <div class="banner-bottom-support">
             <span>Already registered?</span>
-            <a href="../login.php"><i class="fas fa-arrow-right"></i> Sign In to Portal</a>
+            <a href="../member-portal.php"><i class="fas fa-arrow-right"></i> Sign In to Portal</a>
         </div>
     </div>
 
@@ -1028,7 +1028,7 @@ if(isset($_POST['regSubmit'])){
             </div>
             <div class="login-shortcut">
                 <div>Have an account?</div>
-                <a href="../login.php">Log In</a>
+                <a href="../member-portal.php">Log In</a>
             </div>
         </div>
 

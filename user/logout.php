@@ -6,5 +6,6 @@ unset($_SESSION['acct_no'], $_SESSION['wire_transfer'],$_SESSION['dom-transfer']
 setcookie('firstVisit');
 notify_alert('Logout','danger','2000','Close');
 
-header("Location:../login.php");
+header("Location:../member-portal.php");
 exit();
+

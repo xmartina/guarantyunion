@@ -148,7 +148,7 @@ function renderFrontNav($menus, $currentPageKey) {
 
                 <!-- Desktop CTA Actions -->
                 <div class="fub-nav-actions">
-                    <a href="login.php" class="fub-btn fub-btn-glass fub-btn-sm" id="btnHeaderSignIn">
+                    <a href="member-portal.php" class="fub-btn fub-btn-glass fub-btn-sm" id="btnHeaderSignIn">
                         <i class="fa-solid fa-lock"></i>
                         <span>Online Banking</span>
                     </a>
@@ -192,7 +192,7 @@ function renderFrontNav($menus, $currentPageKey) {
 
         <!-- Drawer Footer CTAs -->
         <div class="fub-drawer-foot">
-            <a href="login.php" class="fub-btn fub-btn-outline" style="width: 100%;">
+            <a href="member-portal.php" class="fub-btn fub-btn-outline" style="width: 100%;">
                 <i class="fa-solid fa-arrow-right-to-bracket"></i>
                 <span>Online Banking Sign In</span>
             </a>

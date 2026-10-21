@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Oct 14, 2026 at 06:59 AM
--- Server version: 10.11.19-MariaDB-cll-lve
--- PHP Version: 8.4.26
+-- Generation Time: Oct 21, 2026 at 02:04 AM
+-- Server version: 10.6.28-MariaDB-cll-lve
+-- PHP Version: 8.1.33
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `norwegia_fincaunitybank`
+-- Database: `zentroca_heritagecrowncu`
 --
 
 -- --------------------------------------------------------
@@ -41,7 +41,7 @@ CREATE TABLE `admin` (
 --
 
 INSERT INTO `admin` (`id`, `firstname`, `lastname`, `image`, `admin_email`, `admin_password`) VALUES
-(1, 'Admin', 'Admin', 'AdminIMG_6724.jpeg', 'info@fincaunitybank.com', '$2y$12$REOxDswct0LFMrhUXwwnZ.GzJWDUZwthDc683A4OGXDtVm13.SdTu');
+(1, 'Admin', 'Admin', 'AdminIMG_6724.jpeg', 'info@heritagecrowncu.com', '$2y$10$JMZeqqXp1RbKsfBbe7.5BuGMjgGTQieFNDdZHMS1tZuf948U8Fmc.');
 
 -- --------------------------------------------------------
 
@@ -1373,7 +1373,8 @@ INSERT INTO `audit_logs` (`id`, `user_id`, `device`, `ipAddress`, `datenow`) VAL
 (1305, 274, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36', '102.90.97.90', '2026-10-10 17:54:56'),
 (1306, 274, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36', '102.90.97.90', '2026-10-10 18:24:47'),
 (1307, 275, 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', '129.222.206.248', '2026-10-10 23:45:43'),
-(1308, 276, 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', '129.222.206.248', '2026-10-11 01:47:58');
+(1308, 276, 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', '129.222.206.248', '2026-10-11 01:47:58'),
+(1309, 197, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36', '102.90.100.171', '2026-10-14 12:28:59');
 
 -- --------------------------------------------------------
 
@@ -1437,8 +1438,8 @@ CREATE TABLE `crypto_currency` (
 --
 
 INSERT INTO `crypto_currency` (`id`, `crypto_name`, `wallet_address`, `created_at`) VALUES
-(1, 'Bitcoin', 'bc1qmufpcu9ghgzyv97kg37skh4wpqvu3jj0dz9nnv', '2022-10-21 17:33:59'),
-(56, 'USDT (TRC20)', 'THb31W4p7p3wLAmoF2naQA6o2mJ1qFwvC3', '2024-03-08 07:18:44');
+(1, 'Bitcoin', '', '2022-10-21 17:33:59'),
+(56, 'USDT (TRC20)', '', '2024-03-08 07:18:44');
 
 -- --------------------------------------------------------
 
@@ -1457,13 +1458,6 @@ CREATE TABLE `deposit` (
   `crypto_status` int(15) NOT NULL DEFAULT 0,
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-
---
--- Dumping data for table `deposit`
---
-
-INSERT INTO `deposit` (`d_id`, `user_id`, `refrence_id`, `image`, `amount`, `wallet_address`, `crypto_id`, `crypto_status`, `created_at`) VALUES
-(7, 276, 'DEP6acab577a5405', '1791669623_favicon.png', 560, 'THb31W4p7p3wLAmoF2naQA6o2mJ1qFwvC3', 56, 1, '2026-10-10 18:00:23');
 
 -- --------------------------------------------------------
 
@@ -1485,6 +1479,27 @@ CREATE TABLE `domestic_transfer` (
   `dom_status` int(11) NOT NULL DEFAULT 0,
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `kyc_applications`
+--
+
+CREATE TABLE `kyc_applications` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `full_name` varchar(255) NOT NULL,
+  `ssn` varchar(100) NOT NULL,
+  `id_type` varchar(100) NOT NULL DEFAULT 'National ID / Driver License',
+  `id_front` text NOT NULL,
+  `id_back` text DEFAULT NULL,
+  `selfie_image` text NOT NULL,
+  `status` varchar(30) NOT NULL DEFAULT 'pending' COMMENT 'pending, approved, rejected',
+  `admin_remark` text DEFAULT NULL,
+  `submitted_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `reviewed_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -2152,15 +2167,6 @@ CREATE TABLE `temp_trans` (
   `createdAt` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
---
--- Dumping data for table `temp_trans`
---
-
-INSERT INTO `temp_trans` (`wire_id`, `acct_id`, `trans_id`, `amount`, `bank_name`, `acct_name_id`, `acct_number`, `trans_type`, `acct_type`, `acct_country`, `acct_swift`, `acct_routing`, `acct_remarks`, `wire_status`, `trans_otp`, `createdAt`) VALUES
-(198, 197, '6ac77c6cc153c', 1000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, 'ggddfguffgghjh', 0, 263363, '2026-10-08 07:20:12'),
-(199, 275, 'TK77NHAT', 1200, 'BOA', 'Mathar Ken', '78558555766', 'domestic transfer', 'Current', NULL, NULL, NULL, 'extream Transfer INSC746646464', 0, 1973, '2026-10-09 15:40:29'),
-(200, 274, 'MBYTPVPG', 100, 'Bank of America', 'Jane Smith', '9403810294', 'domestic transfer', 'Savings', NULL, NULL, NULL, 'kkl', 0, 1234, '2026-10-10 10:27:33');
-
 -- --------------------------------------------------------
 
 --
@@ -2185,21 +2191,7 @@ CREATE TABLE `transactions` (
 --
 
 INSERT INTO `transactions` (`trans_id`, `user_id`, `refrence_id`, `amount`, `trans_type`, `sender_name`, `description`, `trans_status`, `created_at`, `time_created`) VALUES
-(325, 197, '6ac777ece30ed', 100, 1, 'West KHAN', 'Smart 5774. 8758', 1, '2026-10-08', '09:00'),
-(326, 197, '6ac7786598678', 700, 2, '1688 Interna', 'interest put forward', 1, '2026-10-07', '06:58'),
-(327, 197, '6ac778b415885', 1000, 2, 'yutt', 'direct interest ', 1, '2026-10-08', '11:26'),
-(328, 197, '6ac778f9be4e9', 10000, 1, 'igjngbfbfjfnfmkdk,dldkd', '46764784 kkryuyrur, hyyd', 1, '2026-10-08', '11:05'),
-(329, 197, '6ac7793e71845', 50000, 2, '619 clothingd', 'downlod striaghGoogle', 1, '2026-10-06', '14:08'),
-(330, 275, '4AEJN57G', 420000, 1, 'self', 'Cash Deposit>> Self INS: 23444***', 1, '2019-07-26', '09:31'),
-(331, 275, '6ac940a6c662d', 367, 2, 'Titto Insurance', 'Smart leave deduct', 1, '2018-06-06', '22:33'),
-(332, 275, '8J5RBY2C', 4500, 1, 'ytuyr', 'HGGDj sjjdkdk', 1, '2017-08-09', '01:36'),
-(333, 275, '6ac9411e12adb', 4078, 2, 'y67758', 'hhafkzjsdkaj', 1, '2026-07-25', '14:36'),
-(334, 275, '6ac941bf5dc26', 468, 2, 'odfjffdf', 'hhdgdjhd', 1, '2020-03-29', '21:36'),
-(335, 275, '6aca9658a9e71', 400, 2, 'Yoouurf', 'dsfvfdgd fggrrr', 1, '2021-10-16', '10:55'),
-(336, 276, 'AZC53JR6', 7890557, 1, 'THELMA DICK', 'INHERITANCE REF 768675885*** TRANS SUCC', 1, '2012-08-10', '12:55'),
-(337, 276, '6acab3f12e538', 50000, 2, 'NEXT INSURANCE', 'INSANCE SECURE RF57869959**', 1, '2026-10-07', '13:56'),
-(338, 276, '6acab4423e745', 3000, 2, 'YUTI', 'HDSKJDSBJCJKD***', 1, '2022-07-29', '04:59'),
-(339, 276, '7AR36LUD', 1000, 1, 'JJDJDADKJCAKDC', 'HADJHAKSDHSIDKS', 1, '2026-10-09', '07:59');
+(340, 277, 'P4HCMXRQ', 40000, 1, 'Bank Of America ', 'Family support', 1, '2026-10-19', '12:52');
 
 -- --------------------------------------------------------
 
@@ -2247,20 +2239,21 @@ CREATE TABLE `users` (
   `mgr_id` text DEFAULT NULL,
   `mgr_image` text DEFAULT NULL,
   `acct_address` text DEFAULT NULL,
-  `createdAt` datetime NOT NULL DEFAULT current_timestamp()
+  `createdAt` datetime NOT NULL DEFAULT current_timestamp(),
+  `kyc_status` varchar(30) NOT NULL DEFAULT 'unsubmitted',
+  `kyc_notes` text DEFAULT NULL,
+  `kyc_submitted_at` datetime DEFAULT NULL,
+  `kyc_reviewed_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `acct_username`, `firstname`, `lastname`, `image`, `acct_no`, `billing_code`, `transfer`, `acct_balance`, `avail_balance`, `loan_balance`, `acct_limit`, `limit_remain`, `acct_type`, `acct_gender`, `marital_status`, `acct_currency`, `acct_status`, `acct_email`, `acct_phone`, `acct_occupation`, `acct_dob`, `ssn`, `frontID`, `backID`, `country`, `state`, `acct_password`, `acct_pin`, `acct_otp`, `acct_cot`, `acct_imf`, `acct_tax`, `mgr_name`, `mgr_no`, `mgr_email`, `mgr_id`, `mgr_image`, `acct_address`, `createdAt`) VALUES
-(197, '66bd16c961042', 'Donald Hoang', 'Nguyen', '1791458110_favicon.png', '9909504931', 1, 1, 19610129, 546, 0, 500000, 3799390, 'Savings', 'male', 'single', 'USD', 'active', 'Anhdonalhoang@gmail.com', '19172590054', 'Business', '1972-12-12', '', NULL, NULL, 'United States of America', 'Los Angeles', '$2y$10$hsOx2JxXxwPuDFDM2f94Dus7Xyx2DkZT/CC.fIHdrS.uNj90JzVHm', '1234', 2345, '63324', '63342', '5566', 'Nation bruce', '+19084444428', 'Nationbruce@gmail.com', '10011437564', 'account1.png', '5161 Towering oaks Ave', '2024-08-14 20:42:49'),
-(271, 'tester123', 'ss', 'ss', 'tester1231791419523.png', '9909140304', 1, 1, 6544521, 0, 0, 52000, 5000, 'Savings', 'male', '', 'USD', 'active', 'cappynational@gmail.com', '232323', 'ss', '', '0', 'null', 'null', 'United States of America', 'sss', '$2y$10$ehfHjvHLWsdrelydtX1TneHNcGfn0wPWF4uu0lAP4AbnANvlfzYDS', '1234', 1234, '1234', '1234', '1234', NULL, NULL, NULL, NULL, NULL, 'ssss sss sss sss tester123', '2026-10-07 20:32:04'),
-(273, 'cwcw23', 'sdxsdx', 'xvcvxv', 'cwcw231791528328.webp', '9909310202', 0, 1, 0, 0, 0, NULL, NULL, 'Savings', 'female', NULL, 'GBP', 'hold', 'pihefo1568@meinvr.com', '+628976543324', 'sxsdxs', '0', '0', 'null', 'null', 'United Arab Emirates', 'sxwwd', '$2y$10$G3tIFP/bU3uRNO8bfVCCie2HZFwGBy2VBPGG8ZJhUB7Mgc9r1LwsW', '1234', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'sxdsdxs  sdxsdx sxwwd 654123', '2026-10-09 02:45:28'),
-(274, 'expressamericaservice', 'ss', 'ss', 'expressamericaservice1791566634.png', '9909679574', 1, 1, 25666269, 0, 0, 523221, 502123, 'Savings', 'male', '', 'Euro', 'active', 'expressamericaservice@gmail.com', '23232', 'ss', '', '0', 'null', 'null', 'United States of America', 'sss', '$2y$10$PIIz933cYGpXGIeSdhO.Ie.yBllRo6f/geHt5xjn1fLOVDOpitre.', '1234', 1234, '1234', '1234', '1234', NULL, NULL, NULL, NULL, NULL, 'sss sss sss sss 9909504931', '2026-10-09 13:23:54'),
-(275, 'Sly432', 'David', 'Sly', 'Sly4321791573320.png', '9909308393', 1, 1, 417987, 0, 0, 0, 498800, 'Current', 'male', 'Single', 'USD', 'active', 'militarybase43121@gmail.com', '+15644567884', 'Business', '', '0', 'null', 'null', 'United States of America', 'Texas', '$2y$10$ug3oukPKNOrMYILbNsXQ8uXLUoieapHBMSZT98NRcP4C8Zcofm2V6', '1974', 1973, '543365', '534495', '544675', NULL, NULL, NULL, NULL, NULL, 'No 1 tony Azuya Street Ikate lekki  Dallas Texas 97977', '2026-10-09 15:15:20'),
-(276, 'YolDennis', 'Yollada', 'Dennis', '99094606861791669034.png', '9909460686', 1, 1, 7839117, 0, 0, NULL, 50000000, 'Current', 'male', 'Widowed', 'USD', 'active', 'you@airspeedydelivery.com', '+15557758555', 'Public Servant ', '1977-03-29', '0', 'null', 'null', 'United States of America', 'Texas', '$2y$10$eI9qkt3hHMllylsHtjfixeFo3ZzEBy4MF1BoQPePQcu4jOWipmWjy', '1974', 875443, '875554', '984445', '875885', NULL, NULL, NULL, NULL, NULL, '234 gastric Ave Dallas Texas, 756654, USA 234 Dallas Texas 756654', '2026-10-10 17:43:56');
+INSERT INTO `users` (`id`, `acct_username`, `firstname`, `lastname`, `image`, `acct_no`, `billing_code`, `transfer`, `acct_balance`, `avail_balance`, `loan_balance`, `acct_limit`, `limit_remain`, `acct_type`, `acct_gender`, `marital_status`, `acct_currency`, `acct_status`, `acct_email`, `acct_phone`, `acct_occupation`, `acct_dob`, `ssn`, `frontID`, `backID`, `country`, `state`, `acct_password`, `acct_pin`, `acct_otp`, `acct_cot`, `acct_imf`, `acct_tax`, `mgr_name`, `mgr_no`, `mgr_email`, `mgr_id`, `mgr_image`, `acct_address`, `createdAt`, `kyc_status`, `kyc_notes`, `kyc_submitted_at`, `kyc_reviewed_at`) VALUES
+(197, '66bd16c961042', 'Donald Hoang', 'Nguyen', '1791981158_PDFfileicon.svg.png', '9909504931', 1, 1, 19610129, 546, 0, 500000, 3799390, 'Savings', 'male', 'single', 'USD', 'active', 'Anhdonalhoang@gmail.com', '19172590054', 'Business', '1972-12-12', '', NULL, NULL, 'United States of America', 'Los Angeles', '$2y$10$idNHeJY8tKn5bzyjbhKeEewMjuTZ74a76r3t7o//BJr24CTHOQYtC', '1234', 2345, '63324', '63342', '5566', 'Nation bruce', '+19084444428', 'Nationbruce@gmail.com', '10011437564', 'account1.png', '5161 Towering oaks Ave', '2024-08-14 20:42:49', 'unsubmitted', NULL, NULL, NULL),
+(277, 'Grace1z', 'Grace', 'Luke', 'Grace1z1791989887.jpg', '9909383742', 0, 1, 240000, 0, 0, 100000, 10000, 'Checking', 'female', 'Single ', 'USD', 'hold', 'joubertyoung850@gmail.com', '8164965105', 'famer ', '1994-12-31', '0', 'null', 'null', 'United States of America', 'Missouri', '$2y$10$5C/adX.vSAQMiU28udTt8eQd3iz.1NQBcKSaPma1nfJDF1Tu08Fwq', '1234', 6677, '6390', '68920', '6389', NULL, NULL, NULL, NULL, NULL, 'Missouri  24 Missouri  Missouri 5798', '2026-10-14 10:58:07', 'unsubmitted', NULL, NULL, '2026-10-19 12:41:30'),
+(278, 'rg435dfgfg', 'varun', 'karthik', 'rg435dfgfg1792131594.jpg', '9909230165', 0, 1, 0, 0, 0, NULL, NULL, 'Savings', 'male', NULL, 'USD', 'hold', 'tahebi4400@iconcubic.com', '+919876467654', 'fghjdsdfd', '0', '0', 'null', 'null', 'South Africa', 'Tamil Nadu', '$2y$10$FrOkT6Po/s2h4P4wPbITwOJEJQdoWixNefQnxQJd37gOhqItPVL1C', '1234', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'fghj  cbe Tamil Nadu 600000', '2026-10-16 02:19:54', 'unsubmitted', NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -2301,14 +2294,6 @@ CREATE TABLE `wire_transfer` (
   `createdAt` datetime NOT NULL DEFAULT current_timestamp(),
   `time_created` varchar(20) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-
---
--- Dumping data for table `wire_transfer`
---
-
-INSERT INTO `wire_transfer` (`wire_id`, `acct_id`, `refrence_id`, `amount`, `bank_name`, `acct_name`, `acct_number`, `trans_type`, `acct_type`, `acct_country`, `acct_swift`, `acct_routing`, `acct_remarks`, `wire_status`, `createdAt`, `time_created`) VALUES
-(110, 275, '2E2ETK9E', 1200, 'BOA', 'Mathar Ken', '78558555766', 'wire transfer', 'Current', '', '', '', 'extream Transfer INSC746646464', 2, '2026-10-09 15:41:58', NULL),
-(111, 274, 'KF5TAQSZ', 100, 'Bank of America', 'Jane Smith', '9403810294', 'wire transfer', 'Savings', '', '', '', 'kkl', 0, '2026-10-10 10:28:08', NULL);
 
 -- --------------------------------------------------------
 
@@ -2377,6 +2362,14 @@ ALTER TABLE `deposit`
 --
 ALTER TABLE `domestic_transfer`
   ADD PRIMARY KEY (`dom_id`);
+
+--
+-- Indexes for table `kyc_applications`
+--
+ALTER TABLE `kyc_applications`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_kyc_user_id` (`user_id`),
+  ADD KEY `idx_kyc_status` (`status`);
 
 --
 -- Indexes for table `list_banks`
@@ -2452,7 +2445,7 @@ ALTER TABLE `admin`
 -- AUTO_INCREMENT for table `audit_logs`
 --
 ALTER TABLE `audit_logs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1309;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1310;
 
 --
 -- AUTO_INCREMENT for table `card`
@@ -2483,6 +2476,12 @@ ALTER TABLE `deposit`
 --
 ALTER TABLE `domestic_transfer`
   MODIFY `dom_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `kyc_applications`
+--
+ALTER TABLE `kyc_applications`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `list_banks`
@@ -2518,13 +2517,13 @@ ALTER TABLE `temp_trans`
 -- AUTO_INCREMENT for table `transactions`
 --
 ALTER TABLE `transactions`
-  MODIFY `trans_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=340;
+  MODIFY `trans_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=341;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=277;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=279;
 
 --
 -- AUTO_INCREMENT for table `v_bank`
