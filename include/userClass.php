@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 if (!defined('INCLUDE_PATH')) {
     define('INCLUDE_PATH', __DIR__ . '/');
 }
@@ -3468,185 +3468,236 @@ class emailMessage{
 </html>";
     }
     public function pinRequest($currency,$amount,$fullName,$code,$APP_NAME){
-        return "<!DOCTYPE html>
-<html>
+        return $this->pinRequestTransfer($currency, $amount, $fullName, $code, $APP_NAME, 'Transaction');
+    }
 
+    /**
+     * OTP / Transaction PIN email for Wire & Domestic transfers.
+     *
+     * @param string $currency       Currency symbol e.g. "$"
+     * @param string $amount         Transfer amount
+     * @param string $fullName       Recipient full name
+     * @param string $code           The OTP / PIN code to display
+     * @param string $APP_NAME       Bank / application name
+     * @param string $transfer_type  e.g. "Wire Transfer" | "Domestic Transfer" | "Transaction"
+     */
+    public function pinRequestTransfer($currency, $amount, $fullName, $code, $APP_NAME, $transfer_type = 'Transaction'){
+        $date_time  = date('F j, Y \a\t g:i A');
+        $expires_in = '10 minutes';
+        $fmt_amount = number_format((float)$amount, 2);
+        $year       = date('Y');
+        return "<!DOCTYPE html>
+<html lang='en'>
 <head>
-    <title></title>
+    <title>Transaction OTP â€” {$APP_NAME}</title>
     <meta http-equiv='Content-Type' content='text/html; charset=utf-8' />
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <meta http-equiv='X-UA-Compatible' content='IE=edge' />
     <style type='text/css'>
-        @media screen {
-            @font-face {
-                font-family: 'Lato';
-                font-style: normal;
-                font-weight: 400;
-                src: local('Lato Regular'), local('Lato-Regular'), url(https://fonts.gstatic.com/s/lato/v11/qIIYRU-oROkIk8vfvxw6QvesZW2xOQ-xsNqO47m55DA.woff) format('woff');
-            }
-
-            @font-face {
-                font-family: 'Lato';
-                font-style: normal;
-                font-weight: 700;
-                src: local('Lato Bold'), local('Lato-Bold'), url(https://fonts.gstatic.com/s/lato/v11/qdgUG4U09HnJwhYI-uK18wLUuEpTyoUstqEm5AMlJo4.woff) format('woff');
-            }
-
-            @font-face {
-                font-family: 'Lato';
-                font-style: italic;
-                font-weight: 400;
-                src: local('Lato Italic'), local('Lato-Italic'), url(https://fonts.gstatic.com/s/lato/v11/RYyZNoeFgb0l7W3Vu1aSWOvvDin1pK8aKteLpeZ5c0A.woff) format('woff');
-            }
-
-            @font-face {
-                font-family: 'Lato';
-                font-style: italic;
-                font-weight: 700;
-                src: local('Lato Bold Italic'), local('Lato-BoldItalic'), url(https://fonts.gstatic.com/s/lato/v11/HkF_qI1x_noxlxhrhMQYELO3LdcAZYWl9Si6vvxL-qU.woff) format('woff');
-            }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;font-family:'Inter',Helvetica,Arial,sans-serif;}
+        table,td{mso-table-lspace:0pt;mso-table-rspace:0pt;}
+        img{-ms-interpolation-mode:bicubic;border:0;height:auto;line-height:100%;outline:none;text-decoration:none;}
+        table{border-collapse:collapse!important;}
+        body{height:100%!important;margin:0!important;padding:0!important;width:100%!important;background-color:#f0f4f8;}
+        a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font-size:inherit!important;font-family:inherit!important;font-weight:inherit!important;line-height:inherit!important;}
+        @media screen and (max-width:600px){
+            .otp-box{font-size:30px!important;letter-spacing:6px!important;}
+            .mob-pad{padding-left:20px!important;padding-right:20px!important;}
         }
-
-        /* CLIENT-SPECIFIC STYLES */
-        body,
-        table,
-        td,
-        a {
-            -webkit-text-size-adjust: 100%;
-            -ms-text-size-adjust: 100%;
-        }
-
-        table,
-        td {
-            mso-table-lspace: 0pt;
-            mso-table-rspace: 0pt;
-        }
-
-        img {
-            -ms-interpolation-mode: bicubic;
-        }
-
-        /* RESET STYLES */
-        img {
-            border: 0;
-            height: auto;
-            line-height: 100%;
-            outline: none;
-            text-decoration: none;
-        }
-
-        table {
-            border-collapse: collapse !important;
-        }
-
-        body {
-            height: 100% !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            width: 100% !important;
-        }
-
-        /* iOS BLUE LINKS */
-        a[x-apple-data-detectors] {
-            color: inherit !important;
-            text-decoration: none !important;
-            font-size: inherit !important;
-            font-family: inherit !important;
-            font-weight: inherit !important;
-            line-height: inherit !important;
-        }
-
-        /* MOBILE STYLES */
-        @media screen and (max-width:600px) {
-            h1 {
-                font-size: 32px !important;
-                line-height: 32px !important;
-            }
-        }
-
-        /* ANDROID CENTER FIX */
-        div[style*='margin: 16px 0;'] {
-            margin: 0 !important;
-        }
+        div[style*='margin: 16px 0;']{margin:0!important;}
     </style>
 </head>
+<body style='background-color:#f0f4f8;margin:0!important;padding:0!important;'>
+<table border='0' cellpadding='0' cellspacing='0' width='100%'>
 
-<body style='background-color: #f4f4f4; margin: 0 !important; padding: 0 !important;'>
-    <!-- HIDDEN PREHEADER TEXT -->
-    <table border='0' cellpadding='0' cellspacing='0' width='100%'>
-        <!-- LOGO -->
-        <tr>
-            <td bgcolor='#FFA73B' align='center'>
-                <table border='0' cellpadding='0' cellspacing='0' width='100%' style='max-width: 600px;'>
-                    <tr>
-                        <td align='center' valign='top' style='padding: 40px 10px 40px 10px;'> </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        
-        <tr>
-            <td bgcolor='#f4f4f4' align='center' style='padding: 0px 15px 0px 15px;'>
-                <table border='0' cellpadding='0' cellspacing='0' width='100%' style='max-width: 600px;'>
-                    <tr>
-                        <td bgcolor='#ffffff' align='center' style='padding: 20px 30px 40px 30px; color: #666666; font-family: 'Lato', Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 400; line-height: 25px;'>
-                            <p style='margin: 0;'>Dear $fullName You just made a Transaction of $currency$amount in Your Account  Kindly make use of this CODE to complete your Transaction Thanks</p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td bgcolor='#ffffff' align='' style='padding: 0px 15px 0px 15px;'>
-                            <table width='100%' border='2' cellspacing='5' cellpadding='5' >
-                                <tr>
-                                    <td bgcolor='#ffffff' align='' >Code</td>
-                                    <td bgcolor='#ffffff' align='' >$code</td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr> <!-- COPY -->
-              
-                
-                    <tr>
-                        <td bgcolor='#ffffff' align='center' style='padding: 0px 30px 20px 30px; color: #666666; font-family: 'Lato', Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 400; line-height: 25px;'>
-                            <p style='margin: 0;'>If you have any questions, just reply to this email—we're always happy to help out.</p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td bgcolor='#ffffff' align='center' style='padding: 0px 30px 40px 30px; border-radius: 0px 0px 4px 4px; color: #666666; font-family: 'Lato', Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 400; line-height: 25px;'>
-                            <p style='margin: 0;'>Cheers,<br>$APP_NAME</p>
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td bgcolor='#f4f4f4' align='center' style='padding: 30px 10px 0px 10px;'>
-                <table border='0' cellpadding='0' cellspacing='0' width='100%' style='max-width: 600px;'>
-                    <tr>
-                        <td bgcolor='#FFECD1' align='center' style='padding: 30px 30px 30px 30px; border-radius: 4px 4px 4px 4px; color: #666666; font-family: 'Lato', Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 400; line-height: 25px;'>
-                            <h2 style='font-size: 20px; font-weight: 400; color: #111111; margin: 0;'>Need more help?</h2>
-                            <p style='margin: 0;'><a href='#' target='_blank' style='color: #FFA73B;'>We&rsquo;re here to help you out</a></p>
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td bgcolor='#f4f4f4' align='center' style='padding: 0px 10px 0px 10px;'>
-                <table border='0' cellpadding='0' cellspacing='0' width='100%' style='max-width: 600px;'>
-                    <tr>
-                        <td bgcolor='#f4f4f4' align='left' style='padding: 0px 30px 30px 30px; color: #666666; font-family: 'Lato', Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; line-height: 18px;'> <br>
-                            <p style='margin: 0;'>If these emails get annoying, please feel free to <a href='#' target='_blank' style='color: #111111; font-weight: 700;'>unsubscribe</a>.</p>
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-    </table>
+    <!-- HEADER -->
+    <tr>
+        <td bgcolor='#104042' align='center'>
+            <table border='0' cellpadding='0' cellspacing='0' width='100%' style='max-width:600px;'>
+                <tr>
+                    <td align='center' style='padding:28px 24px;'>
+                        <h1 style='margin:0;font-size:22px;font-weight:800;color:#ffffff;letter-spacing:0.5px;'>{$APP_NAME}</h1>
+                        <p style='margin:4px 0 0 0;font-size:13px;color:rgba(255,255,255,0.65);'>Secure Online Banking</p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- HERO -->
+    <tr>
+        <td bgcolor='#104042' align='center' style='padding:0 16px;'>
+            <table border='0' cellpadding='0' cellspacing='0' width='100%' style='max-width:600px;'>
+                <tr>
+                    <td bgcolor='#ffffff' align='center' valign='top'
+                        style='padding:40px 32px 24px 32px;border-radius:12px 12px 0 0;'>
+                        <div style='width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#104042 0%,#1a6a6d 100%);display:inline-block;margin-bottom:18px;line-height:72px;text-align:center;font-size:30px;'>
+                            &#128274;
+                        </div>
+                        <h2 style='margin:0 0 8px 0;font-size:22px;font-weight:700;color:#104042;'>One-Time Transaction PIN</h2>
+                        <p style='margin:0;font-size:15px;color:#6b7280;line-height:22px;'>
+                            Your {$transfer_type} requires authorization.<br>
+                            Use the code below to complete your request.
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- OTP CODE BOX -->
+    <tr>
+        <td bgcolor='#f0f4f8' align='center' style='padding:0 16px;'>
+            <table border='0' cellpadding='0' cellspacing='0' width='100%' style='max-width:600px;'>
+                <tr>
+                    <td bgcolor='#ffffff' align='center' style='padding:0 32px 24px 32px;'>
+                        <table border='0' cellpadding='0' cellspacing='0' width='100%'
+                               style='background:linear-gradient(135deg,#eaf7f7 0%,#d4f0f0 100%);border:2px dashed #104042;border-radius:12px;margin:8px 0 0 0;'>
+                            <tr>
+                                <td align='center' style='padding:30px 24px;'>
+                                    <p style='margin:0 0 8px 0;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:#6b7280;'>Your OTP / PIN Code</p>
+                                    <div class='otp-box'
+                                         style='font-size:42px;font-weight:800;letter-spacing:10px;color:#104042;font-family:\"Courier New\",monospace;background:#ffffff;display:inline-block;padding:14px 28px;border-radius:8px;box-shadow:0 4px 12px rgba(16,64,66,0.15);border:1px solid rgba(16,64,66,0.1);margin:8px 0;'>
+                                        {$code}
+                                    </div>
+                                    <p style='margin:12px 0 0 0;font-size:12px;color:#ef4444;font-weight:500;'>
+                                        &#9201; This code expires in {$expires_in}
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- TRANSFER SUMMARY TABLE -->
+    <tr>
+        <td bgcolor='#f0f4f8' align='center' style='padding:0 16px;'>
+            <table border='0' cellpadding='0' cellspacing='0' width='100%' style='max-width:600px;'>
+                <tr>
+                    <td bgcolor='#ffffff' align='center' style='padding:0 32px 24px 32px;'>
+                        <table width='100%' border='0' cellspacing='0' cellpadding='0'
+                               style='border:1px solid rgba(16,64,66,0.1);border-radius:10px;overflow:hidden;margin-top:4px;'>
+                            <tr>
+                                <td colspan='2' bgcolor='#104042'
+                                    style='padding:12px 18px;font-size:13px;font-weight:600;color:#ffffff;text-transform:uppercase;letter-spacing:1px;'>
+                                    Transfer Summary
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style='padding:13px 18px;border-bottom:1px solid rgba(16,64,66,0.07);font-size:14px;color:#6b7280;font-weight:500;width:42%;'>Account Holder</td>
+                                <td style='padding:13px 18px;border-bottom:1px solid rgba(16,64,66,0.07);font-size:14px;color:#104042;font-weight:600;'>{$fullName}</td>
+                            </tr>
+                            <tr>
+                                <td style='padding:13px 18px;border-bottom:1px solid rgba(16,64,66,0.07);font-size:14px;color:#6b7280;font-weight:500;'>Transfer Type</td>
+                                <td style='padding:13px 18px;border-bottom:1px solid rgba(16,64,66,0.07);font-size:14px;color:#104042;font-weight:600;'>{$transfer_type}</td>
+                            </tr>
+                            <tr>
+                                <td style='padding:13px 18px;border-bottom:1px solid rgba(16,64,66,0.07);font-size:14px;color:#6b7280;font-weight:500;'>Transfer Amount</td>
+                                <td style='padding:13px 18px;border-bottom:1px solid rgba(16,64,66,0.07);font-size:14px;color:#104042;font-weight:700;'>{$currency}{$fmt_amount}</td>
+                            </tr>
+                            <tr>
+                                <td style='padding:13px 18px;font-size:14px;color:#6b7280;font-weight:500;'>Initiated At</td>
+                                <td style='padding:13px 18px;font-size:14px;color:#104042;font-weight:600;'>{$date_time}</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- GREETING + INSTRUCTIONS -->
+    <tr>
+        <td bgcolor='#f0f4f8' align='center' style='padding:0 16px;'>
+            <table border='0' cellpadding='0' cellspacing='0' width='100%' style='max-width:600px;'>
+                <tr>
+                    <td bgcolor='#ffffff' align='left' class='mob-pad'
+                        style='padding:0 32px 28px 32px;color:#4b5563;font-size:15px;line-height:24px;'>
+                        <p style='margin:12px 0 0 0;'>Dear <strong style='color:#104042;'>{$fullName}</strong>,</p>
+                        <p style='margin:12px 0;'>
+                            We received a request to authorize a <strong>{$transfer_type}</strong> of
+                            <strong style='color:#104042;'>{$currency}{$fmt_amount}</strong> from your account.
+                            Enter the OTP code above on the authorization page to complete this transaction.
+                        </p>
+                        <p style='margin:0;'>
+                            If you did <strong>not</strong> initiate this transfer, please ignore this email
+                            and contact our support team immediately to secure your account.
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- SECURITY WARNING -->
+    <tr>
+        <td bgcolor='#f0f4f8' align='center' style='padding:0 16px;'>
+            <table border='0' cellpadding='0' cellspacing='0' width='100%' style='max-width:600px;'>
+                <tr>
+                    <td bgcolor='#ffffff' align='center' style='padding:0 32px 36px 32px;'>
+                        <table width='100%' border='0' cellspacing='0' cellpadding='0'>
+                            <tr>
+                                <td style='background:#fff8e1;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:16px 20px;'>
+                                    <p style='margin:0;font-size:13px;color:#92400e;line-height:20px;'>
+                                        <strong>&#9888; Security Reminder:</strong> {$APP_NAME} will <strong>never</strong>
+                                        ask for your OTP, PIN, or password via phone or chat. Do not share this code with anyone.
+                                        This code is valid for one use only and expires in {$expires_in}.
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- SUPPORT CTA -->
+    <tr>
+        <td bgcolor='#f0f4f8' align='center' style='padding:0 16px 8px 16px;'>
+            <table border='0' cellpadding='0' cellspacing='0' width='100%' style='max-width:600px;'>
+                <tr>
+                    <td bgcolor='#afff1a' align='center' style='padding:28px 32px;border-radius:10px;'>
+                        <h3 style='margin:0 0 6px 0;font-size:17px;font-weight:700;color:#104042;'>Need Help?</h3>
+                        <p style='margin:0 0 16px 0;font-size:14px;color:#104042;'>Our support team is available 24/7 to assist you.</p>
+                        <table border='0' cellspacing='0' cellpadding='0'>
+                            <tr>
+                                <td bgcolor='#104042' style='border-radius:8px;'>
+                                    <a href='#' target='_blank'
+                                       style='font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;padding:10px 24px;display:inline-block;border-radius:8px;'>
+                                        Contact Support
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- FOOTER -->
+    <tr>
+        <td bgcolor='#f0f4f8' align='center' style='padding:20px 16px 32px 16px;'>
+            <table border='0' cellpadding='0' cellspacing='0' width='100%' style='max-width:600px;'>
+                <tr>
+                    <td align='center' style='color:#9ca3af;font-size:12px;line-height:20px;'>
+                        <p style='margin:0;'>This is an automated security email. Please do not reply.</p>
+                        <p style='margin:6px 0 0 0;'>&copy; {$year} {$APP_NAME}. All Rights Reserved.</p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+</table>
 </body>
-
 </html>";
     }
-
     public function otpRequest($fullName,$code,$APP_NAME){
         return "<!DOCTYPE html>
 <html>

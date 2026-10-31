@@ -100,12 +100,12 @@ if (isset($_POST['wire_transfer'])) {
                 $number   = $resultCode['acct_phone'];
 
                 if ($page['twillio_status'] == '1') {
-                    $messageText = "Dear " . $resultCode['firstname'] . " You just made a Transaction of " . $currency . "" . $amount . " in Your " . $APP_NAME . " Account. Kindly use this code " . $code . " to complete your Transaction. Thanks";
+                    $messageText = "Dear " . $resultCode['firstname'] . ", you initiated a Wire Transfer of " . $currency . $amount . " on your " . $APP_NAME . " account. Use this OTP to authorize: " . $code . ". Valid for 10 minutes. Never share this code.";
                     $sendSms->sendSmsCode($number, $messageText);
                 }
 
-                $message = $sendMail->pinRequest($currency, $amount, $fullName, $code, $APP_NAME);
-                $subject  = "[OTP CODE] - $APP_NAME";
+                $message = $sendMail->pinRequestTransfer($currency, $amount, $fullName, $code, $APP_NAME, 'Wire Transfer');
+                $subject  = "[Wire Transfer OTP] Your Authorization Code - $APP_NAME";
                 $email_message->send_mail($email, $message, $subject);
 
                 session_start();
@@ -182,15 +182,15 @@ if (isset($_POST['imf_submit'])) {
         $code = $resultCode['acct_otp'];
 
         $number  = $resultCode['acct_phone'];
-        $message = "Dear " . $resultCode['firstname'] . " Your verify code is " . $code;
+        $smsText = "Dear " . $resultCode['firstname'] . ", your Wire Transfer OTP is " . $code . ". Valid for 10 minutes. Do not share this code with anyone.";
 
         if ($page['twillio_status'] == '1') {
-            twilioController::sendSmsCode($number, $message);
+            twilioController::sendSmsCode($number, $smsText);
         }
 
         $APP_NAME = $pageTitle;
-        $message  = $sendMail->pinRequest($currency, $amount, $fullName, $code, $APP_NAME);
-        $subject  = "[OTP CODE] - $APP_NAME";
+        $message  = $sendMail->pinRequestTransfer($currency, $amount, $fullName, $code, $APP_NAME, 'Wire Transfer');
+        $subject  = "[Wire Transfer OTP] Your Authorization Code - $APP_NAME";
         $email_message->send_mail($email, $message, $subject);
 
         session_start();
@@ -339,15 +339,15 @@ if (isset($_POST['domestic-transfer'])) {
             $code = $result['acct_otp'];
 
             $number  = $result['acct_phone'];
-            $message = "Dear " . $result['firstname'] . " Your verify code is " . $code;
+            $smsText = "Dear " . $result['firstname'] . ", your Domestic Transfer OTP is " . $code . ". Valid for 10 minutes. Do not share this code with anyone.";
 
             if ($page['twillio_status'] == '1') {
-                twilioController::sendSmsCode($number, $message);
+                twilioController::sendSmsCode($number, $smsText);
             }
 
             $APP_NAME = $pageTitle;
-            $message  = $sendMail->pinRequest($currency, $amount, $fullName, $code, $APP_NAME);
-            $subject  = "[OTP CODE] - $APP_NAME";
+            $message  = $sendMail->pinRequestTransfer($currency, $amount, $fullName, $code, $APP_NAME, 'Domestic Transfer');
+            $subject  = "[Domestic Transfer OTP] Your Authorization Code - $APP_NAME";
             $email_message->send_mail($email, $message, $subject);
 
             session_start();
