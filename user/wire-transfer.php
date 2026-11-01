@@ -1,6 +1,7 @@
 <?php
 $pageName = "Wire Transfer";
 include_once("layouts/header.php");
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 require_once("userPinfunction.php");
 
 // List USA banks
@@ -8,6 +9,10 @@ $list_us_banks_sql = "SELECT * FROM list_banks";
 $stmt = $conn->prepare($list_us_banks_sql);
 $stmt->execute();
 $list_us_banks = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Capture & clear flash messages
+$flash_error   = $_SESSION['flash_error']   ?? null;  unset($_SESSION['flash_error']);
+$flash_success = $_SESSION['flash_success'] ?? null;  unset($_SESSION['flash_success']);
 ?>
 
 <div class="main-content">
@@ -47,6 +52,30 @@ $list_us_banks = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <div class="step-label">Execution</div>
         </div>
     </div>
+
+    <?php if ($flash_error): ?>
+    <div class="alert-custom alert-danger" id="wire-flash-error" style="margin-top:16px; animation: fadeInDown 0.4s ease;">
+        <div class="alert-content">
+            <div class="alert-icon"><i class="fas fa-circle-exclamation"></i></div>
+            <div class="alert-text">
+                <strong>Transfer Error: </strong><?= htmlspecialchars($flash_error) ?>
+            </div>
+        </div>
+        <button type="button" onclick="this.closest('.alert-custom').style.display='none'" style="background:none;border:none;cursor:pointer;color:inherit;font-size:18px;padding:0 8px;opacity:0.6;" aria-label="Dismiss">&times;</button>
+    </div>
+    <?php endif; ?>
+
+    <?php if ($flash_success): ?>
+    <div class="alert-custom alert-success" id="wire-flash-success" style="margin-top:16px; animation: fadeInDown 0.4s ease;">
+        <div class="alert-content">
+            <div class="alert-icon"><i class="fas fa-circle-check"></i></div>
+            <div class="alert-text">
+                <strong>Success: </strong><?= htmlspecialchars($flash_success) ?>
+            </div>
+        </div>
+        <button type="button" onclick="this.closest('.alert-custom').style.display='none'" style="background:none;border:none;cursor:pointer;color:inherit;font-size:18px;padding:0 8px;opacity:0.6;" aria-label="Dismiss">&times;</button>
+    </div>
+    <?php endif; ?>
 
     <?php if($acct_stat === 'active'): ?>
         <?php 

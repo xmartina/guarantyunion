@@ -21,50 +21,95 @@ function generateTxnRef() {
 // ─────────────────────────────────────────────────────────────────────────────
 if (isset($_POST['wire_transfer'])) {
 
-    $amount       = inputValidation($_POST['amount']);
-    $acct_name    = inputValidation($_POST['acct_name']);
-    $bank_name    = inputValidation($_POST['bank_name']);
-    $acct_number  = inputValidation($_POST['acct_number']);
-    $acct_country = inputValidation($_POST['acct_country']);
-    $acct_swift   = inputValidation($_POST['acct_swift']);
-    $acct_routing = inputValidation($_POST['acct_routing']);
-    $acct_type    = inputValidation($_POST['acct_type']);
-    $acct_remarks = inputValidation($_POST['acct_remarks']);
+    if (session_status() === PHP_SESSION_NONE) { session_start(); }
+
+    $amount       = inputValidation($_POST['amount'] ?? '');
+    $acct_name    = inputValidation($_POST['acct_name'] ?? '');
+    $bank_name    = inputValidation($_POST['bank_name'] ?? '');
+    $acct_number  = inputValidation($_POST['acct_number'] ?? '');
+    $acct_country = inputValidation($_POST['acct_country'] ?? '');
+    $acct_swift   = inputValidation($_POST['acct_swift'] ?? '');
+    $acct_routing = inputValidation($_POST['acct_routing'] ?? '');
+    $acct_type    = inputValidation($_POST['acct_type'] ?? '');
+    $acct_remarks = inputValidation($_POST['acct_remarks'] ?? '');
 
     $acct_amount = $row['acct_balance'];
 
+    // ── Validation & error flash ──────────────────────────────────────────────
     $userKycStat = strtolower($row['kyc_status'] ?? 'unsubmitted');
-    if ($userKycStat !== 'approved') {
-        toast_alert('error', 'Identity Verification (KYC) is required before initiating wire transfers. Please complete your verification first.', 'KYC Required');
-    } elseif (empty($amount) || $amount <= 0) {
-        toast_alert('error', 'Please enter a valid transfer amount.');
-    } elseif (empty($acct_name)) {
-        toast_alert('error', 'Please enter the beneficiary full name.');
-    } elseif (empty($bank_name)) {
-        toast_alert('error', 'Please enter the beneficiary bank name.');
-    } elseif (empty($acct_number)) {
-        toast_alert('error', 'Please enter the beneficiary account number.');
-    } elseif (empty($acct_swift)) {
-        toast_alert('error', 'Please enter the SWIFT / BIC code.');
-    } elseif (empty($acct_routing)) {
-        toast_alert('error', 'Please enter the routing / sort code.');
-    } elseif (empty($acct_type)) {
-        toast_alert('error', 'Please select the account type.');
-    } elseif (empty($acct_country)) {
-        toast_alert('error', 'Please select the recipient country.');
-    } elseif ($amount > $acct_amount) {
-        toast_alert('error', 'Insufficient account balance for this transfer.');
-    } else {
-        $transferLimit = $row['limit_remain'];
 
-        if ($amount > $transferLimit) {
-            toast_alert('error', 'Transfer amount exceeds your remaining daily limit of ' . number_format($transferLimit, 2) . '.');
-        } else {
+    if ($userKycStat !== 'approved') {
+        $_SESSION['flash_error'] = 'Identity Verification (KYC) is required before initiating wire transfers. Please complete your KYC before proceeding.';
+        header('Location: ./wire-transfer.php');
+        exit;
+    } elseif ($acct_stat !== 'active') {
+        $_SESSION['flash_error'] = 'Your account is currently on HOLD. Wire transfers are unavailable. Please contact support to restore your account.';
+        header('Location: ./wire-transfer.php');
+        exit;
+    } elseif (empty($amount) || !is_numeric($amount) || (float)$amount <= 0) {
+        $_SESSION['flash_error'] = 'Invalid transfer amount. Please enter a valid amount greater than zero.';
+        header('Location: ./wire-transfer.php');
+        exit;
+    } elseif ((float)$amount < (float)($page['trans_limit_min'] ?? 0)) {
+        $_SESSION['flash_error'] = 'Transfer amount is below the minimum allowed limit of ' . number_format((float)($page['trans_limit_min'] ?? 0), 2) . '.';
+        header('Location: ./wire-transfer.php');
+        exit;
+    } elseif (isset($page['trans_limit_max']) && $page['trans_limit_max'] > 0 && (float)$amount > (float)$page['trans_limit_max']) {
+        $_SESSION['flash_error'] = 'Transfer amount exceeds the maximum single-transaction limit of ' . number_format((float)$page['trans_limit_max'], 2) . '.';
+        header('Location: ./wire-transfer.php');
+        exit;
+    } elseif (empty($acct_country)) {
+        $_SESSION['flash_error'] = 'Please select the recipient country.';
+        header('Location: ./wire-transfer.php');
+        exit;
+    } elseif (empty($bank_name)) {
+        $_SESSION['flash_error'] = 'Please enter or select the beneficiary bank name.';
+        header('Location: ./wire-transfer.php');
+        exit;
+    } elseif (empty($acct_type)) {
+        $_SESSION['flash_error'] = 'Please select the beneficiary account classification.';
+        header('Location: ./wire-transfer.php');
+        exit;
+    } elseif (empty($acct_number)) {
+        $_SESSION['flash_error'] = 'Please enter the beneficiary account number or IBAN.';
+        header('Location: ./wire-transfer.php');
+        exit;
+    } elseif (empty($acct_name)) {
+        $_SESSION['flash_error'] = 'Please enter the beneficiary full legal name as registered on their account.';
+        header('Location: ./wire-transfer.php');
+        exit;
+    } elseif (empty($acct_swift)) {
+        $_SESSION['flash_error'] = 'Please enter the SWIFT / BIC code (8 or 11 characters).';
+        header('Location: ./wire-transfer.php');
+        exit;
+    } elseif (strlen(preg_replace('/\s+/', '', $acct_swift)) < 8) {
+        $_SESSION['flash_error'] = 'Invalid SWIFT / BIC code. A valid SWIFT code must be 8 or 11 characters.';
+        header('Location: ./wire-transfer.php');
+        exit;
+    } elseif (empty($acct_routing)) {
+        $_SESSION['flash_error'] = 'Please enter the routing number or sort code.';
+        header('Location: ./wire-transfer.php');
+        exit;
+    } elseif ((float)$amount > (float)$acct_amount) {
+        $_SESSION['flash_error'] = 'Insufficient account balance. Your available balance is ' . number_format((float)$acct_amount, 2) . '. The requested transfer of ' . number_format((float)$amount, 2) . ' cannot be processed.';
+        header('Location: ./wire-transfer.php');
+        exit;
+    } else {
+        $transferLimit = (float)($row['limit_remain'] ?? 0);
+
+        if ((float)$amount > $transferLimit) {
+            $_SESSION['flash_error'] = 'Transfer amount exceeds your remaining daily transfer limit of ' . number_format($transferLimit, 2) . '. Please contact your relationship manager to adjust your limit.';
+            header('Location: ./wire-transfer.php');
+            exit;
+        }
+
+        // ── All validations passed — proceed ──────────────────────────────────
+        try {
             // Fetch current OTP from DB
             $stmt = $conn->prepare("SELECT acct_otp FROM users WHERE id = :id");
             $stmt->execute(['id' => $account_id]);
             $acct_otp_row = $stmt->fetch(PDO::FETCH_ASSOC);
-            $acct_otp = $acct_otp_row['acct_otp'];
+            $acct_otp = $acct_otp_row['acct_otp'] ?? '';
 
             // Save to temp_trans
             $trans_id  = generateTxnRef();
@@ -74,18 +119,18 @@ if (isset($_POST['wire_transfer'])) {
                     VALUES(:amount,:trans_id,:acct_id,:bank_name,:acct_name,:acct_number,:acct_type,:acct_country,:acct_swift,:acct_routing,:acct_remarks,:trans_otp)";
             $tranfered = $conn->prepare($sql);
             $tranfered->execute([
-                'amount'     => $amount,
-                'trans_id'   => $trans_id,
-                'acct_id'    => $account_id,
-                'bank_name'  => $bank_name,
-                'acct_name'  => $acct_name,
-                'acct_number'=> $acct_number,
-                'acct_type'  => $acct_type,
+                'amount'      => $amount,
+                'trans_id'    => $trans_id,
+                'acct_id'     => $account_id,
+                'bank_name'   => $bank_name,
+                'acct_name'   => $acct_name,
+                'acct_number' => $acct_number,
+                'acct_type'   => $acct_type,
                 'acct_country'=> $acct_country,
-                'acct_swift' => $acct_swift,
+                'acct_swift'  => $acct_swift,
                 'acct_routing'=> $acct_routing,
                 'acct_remarks'=> $acct_remarks,
-                'trans_otp'  => $trans_opt
+                'trans_otp'   => $trans_opt
             ]);
 
             // Route based on billing_code
@@ -108,17 +153,19 @@ if (isset($_POST['wire_transfer'])) {
                 $subject  = "[Wire Transfer OTP] Your Authorization Code - $APP_NAME";
                 $email_message->send_mail($email, $message, $subject);
 
-                session_start();
                 $_SESSION['wire-transfer'] = $code;
                 header("Location: ./pin.php");
                 exit;
             } else {
                 // Go to COT
-                session_start();
                 $_SESSION['wire-transfer'] = $account_id;
                 header("Location: ./cot.php");
                 exit;
             }
+        } catch (Exception $e) {
+            $_SESSION['flash_error'] = 'A system error occurred while processing your transfer request. Please try again or contact support if the issue persists.';
+            header('Location: ./wire-transfer.php');
+            exit;
         }
     }
 }

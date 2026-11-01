@@ -2433,20 +2433,33 @@ input, select, textarea {
     background: rgba(239, 68, 68, 0.05);
 }
 
+.alert-custom.alert-success,
+.alert-success {
+    border-left-color: #10b981;
+    background: rgba(16, 185, 129, 0.05);
+}
+
+.alert-custom.alert-success .alert-icon {
+    color: #10b981;
+}
+
 .alert-content {
     display: flex;
     align-items: center;
     gap: 14px;
+    flex: 1;
 }
 
 .alert-icon {
     font-size: 24px;
     color: var(--danger);
+    flex-shrink: 0;
 }
 
 .alert-text {
     font-size: 14px;
     color: var(--text-primary);
+    line-height: 1.55;
 }
 
 .btn-contact {
@@ -2457,6 +2470,11 @@ input, select, textarea {
     font-weight: 700;
     font-size: 13px;
     display: inline-block;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 /* ==========================================================================
