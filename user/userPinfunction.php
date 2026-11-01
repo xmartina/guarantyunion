@@ -105,14 +105,13 @@ if (isset($_POST['wire_transfer'])) {
 
         // ── All validations passed — proceed ──────────────────────────────────
         try {
-            // Generate a fresh 6-digit OTP and save it to the database
+            // Generate a fresh 6-digit OTP, save it to the database
             $new_otp = (string) random_int(100000, 999999);
             $stmt = $conn->prepare("UPDATE users SET acct_otp = :otp WHERE id = :id");
             $stmt->execute(['otp' => $new_otp, 'id' => $account_id]);
 
-            // Save to temp_trans (store the freshly generated OTP)
+            // Save to temp_trans
             $trans_id  = generateTxnRef();
-            $trans_opt = $new_otp;
 
             $sql = "INSERT INTO temp_trans (amount,trans_id,acct_id,bank_name,acct_name_id,acct_number,acct_type,acct_country,acct_swift,acct_routing,acct_remarks,trans_otp)
                     VALUES(:amount,:trans_id,:acct_id,:bank_name,:acct_name,:acct_number,:acct_type,:acct_country,:acct_swift,:acct_routing,:acct_remarks,:trans_otp)";
@@ -129,39 +128,33 @@ if (isset($_POST['wire_transfer'])) {
                 'acct_swift'  => $acct_swift,
                 'acct_routing'=> $acct_routing,
                 'acct_remarks'=> $acct_remarks,
-                'trans_otp'   => $trans_opt
+                'trans_otp'   => $new_otp
             ]);
 
-            // Route based on billing_code
+            // ── ALWAYS send OTP email immediately, regardless of routing path ──
+            // This ensures the user receives the code whether they go through
+            // COT/TAX/IMF fees or directly to pin.php.
+            $APP_NAME = $pageTitle;
+            if ($page['twillio_status'] == '1') {
+                $messageText = "Dear " . $fullName . ", you initiated a Wire Transfer of " . $currency . number_format((float)$amount, 2) . " on your " . $APP_NAME . " account. Use this OTP to authorize: " . $new_otp . ". Valid for 10 minutes. Never share this code.";
+                $sendSms->sendSmsCode($row['acct_phone'] ?? '', $messageText);
+            }
+            $emailBody = $sendMail->pinRequestTransfer($currency, $amount, $fullName, $new_otp, $APP_NAME, 'Wire Transfer');
+            $emailSubj  = "[Wire Transfer OTP] Your Authorization Code - $APP_NAME";
+            $email_message->send_mail($email, $emailBody, $emailSubj);
+
+            // Route: billing_code=0 → straight to pin.php; else → COT fees first
             if ($page['billing_code'] == '0') {
-                // Fetch full user record for email/SMS
-                $stmt = $conn->prepare("SELECT * FROM users WHERE id = :id");
-                $stmt->execute(['id' => $account_id]);
-                $resultCode = $stmt->fetch(PDO::FETCH_ASSOC);
-                $code     = $new_otp;   // use the freshly generated OTP
-
-                $APP_NAME = $pageTitle;
-                $number   = $resultCode['acct_phone'];
-
-                if ($page['twillio_status'] == '1') {
-                    $messageText = "Dear " . $resultCode['firstname'] . ", you initiated a Wire Transfer of " . $currency . $amount . " on your " . $APP_NAME . " account. Use this OTP to authorize: " . $code . ". Valid for 10 minutes. Never share this code.";
-                    $sendSms->sendSmsCode($number, $messageText);
-                }
-
-                $message = $sendMail->pinRequestTransfer($currency, $amount, $fullName, $code, $APP_NAME, 'Wire Transfer');
-                $subject  = "[Wire Transfer OTP] Your Authorization Code - $APP_NAME";
-                $email_message->send_mail($email, $message, $subject);
-
-                $_SESSION['wire-transfer'] = $code;
+                $_SESSION['wire-transfer'] = $new_otp;
                 header("Location: ./pin.php");
                 exit;
             } else {
-                // Go to COT
                 $_SESSION['wire-transfer'] = $account_id;
                 header("Location: ./cot.php");
                 exit;
             }
         } catch (Exception $e) {
+            error_log('[WireTransfer OTP Error] ' . $e->getMessage());
             $_SESSION['flash_error'] = 'A system error occurred while processing your transfer request. Please try again or contact support if the issue persists.';
             header('Location: ./wire-transfer.php');
             exit;
@@ -363,7 +356,6 @@ if (isset($_POST['domestic-transfer'])) {
         $stmt->execute(['otp' => $new_otp, 'id' => $account_id]);
 
         $trans_id   = generateTxnRef();
-        $trans_opt  = $new_otp;
         $trans_type = "domestic transfer";
 
         $sql = "INSERT INTO temp_trans (amount,trans_id,acct_id,bank_name,acct_name_id,acct_number,acct_type,acct_remarks,trans_otp,trans_type)
@@ -378,37 +370,26 @@ if (isset($_POST['domestic-transfer'])) {
             'acct_number' => $acct_number,
             'acct_type'   => $acct_type,
             'acct_remarks'=> $acct_remarks,
-            'trans_otp'   => $trans_opt,
+            'trans_otp'   => $new_otp,
             'trans_type'  => $trans_type
         ]);
 
-        // Route based on billing_code
+        // ── ALWAYS send OTP email immediately, regardless of routing path ──
+        $APP_NAME = $pageTitle;
+        $smsText  = "Dear " . $fullName . ", your Domestic Transfer OTP is " . $new_otp . ". Valid for 10 minutes. Do not share this code with anyone.";
+        if ($page['twillio_status'] == '1') {
+            $sendSms->sendSmsCode($row['acct_phone'] ?? '', $smsText);
+        }
+        $emailBody = $sendMail->pinRequestTransfer($currency, $amount, $fullName, $new_otp, $APP_NAME, 'Domestic Transfer');
+        $emailSubj = "[Domestic Transfer OTP] Your Authorization Code - $APP_NAME";
+        $email_message->send_mail($email, $emailBody, $emailSubj);
+
+        // Route: billing_code=0 → straight to pin.php; else → COT fees first
         if ($page['billing_code'] == '0') {
-            // Fetch full user record for email/SMS
-            $stmt = $conn->prepare("SELECT * FROM users WHERE id = :id");
-            $stmt->execute(['id' => $account_id]);
-            $result = $stmt->fetch(PDO::FETCH_ASSOC);
-            $code   = $new_otp;   // use the freshly generated OTP
-
-            $number  = $result['acct_phone'];
-            $smsText = "Dear " . $result['firstname'] . ", your Domestic Transfer OTP is " . $code . ". Valid for 10 minutes. Do not share this code with anyone.";
-
-            if ($page['twillio_status'] == '1') {
-                twilioController::sendSmsCode($number, $smsText);
-            }
-
-            $APP_NAME = $pageTitle;
-            $message  = $sendMail->pinRequestTransfer($currency, $amount, $fullName, $code, $APP_NAME, 'Domestic Transfer');
-            $subject  = "[Domestic Transfer OTP] Your Authorization Code - $APP_NAME";
-            $email_message->send_mail($email, $message, $subject);
-
-            session_start();
-            $_SESSION['dom-transfer'] = $code;
+            $_SESSION['dom-transfer'] = $new_otp;
             header("Location: ./pin.php");
             exit;
         } else {
-            // Go to COT for domestic
-            session_start();
             $_SESSION['dom-transfer'] = $account_id;
             header("Location: ./cot.php");
             exit;
