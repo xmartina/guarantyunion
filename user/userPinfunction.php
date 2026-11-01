@@ -105,45 +105,52 @@ if (isset($_POST['wire_transfer'])) {
 
         // ── All validations passed — proceed ──────────────────────────────────
         try {
-            // Generate a fresh 6-digit OTP, save it to the database
-            $new_otp = (string) random_int(100000, 999999);
+            // STEP 1: Generate OTP and save to users.acct_otp immediately
+            $new_otp_int = random_int(100000, 999999);
+            $new_otp     = (string) $new_otp_int;   // keep as string for email
+
             $stmt = $conn->prepare("UPDATE users SET acct_otp = :otp WHERE id = :id");
-            $stmt->execute(['otp' => $new_otp, 'id' => $account_id]);
+            $stmt->execute(['otp' => $new_otp_int, 'id' => $account_id]);
+            error_log("[Wire OTP] Generated OTP=$new_otp for user_id=$account_id rows=" . $stmt->rowCount());
 
-            // Save to temp_trans
-            $trans_id  = generateTxnRef();
-
-            $sql = "INSERT INTO temp_trans (amount,trans_id,acct_id,bank_name,acct_name_id,acct_number,acct_type,acct_country,acct_swift,acct_routing,acct_remarks,trans_otp)
-                    VALUES(:amount,:trans_id,:acct_id,:bank_name,:acct_name,:acct_number,:acct_type,:acct_country,:acct_swift,:acct_routing,:acct_remarks,:trans_otp)";
-            $tranfered = $conn->prepare($sql);
-            $tranfered->execute([
-                'amount'      => $amount,
-                'trans_id'    => $trans_id,
-                'acct_id'     => $account_id,
-                'bank_name'   => $bank_name,
-                'acct_name'   => $acct_name,
-                'acct_number' => $acct_number,
-                'acct_type'   => $acct_type,
-                'acct_country'=> $acct_country,
-                'acct_swift'  => $acct_swift,
-                'acct_routing'=> $acct_routing,
-                'acct_remarks'=> $acct_remarks,
-                'trans_otp'   => $new_otp
-            ]);
-
-            // ── ALWAYS send OTP email immediately, regardless of routing path ──
-            // This ensures the user receives the code whether they go through
-            // COT/TAX/IMF fees or directly to pin.php.
-            $APP_NAME = $pageTitle;
-            if ($page['twillio_status'] == '1') {
-                $messageText = "Dear " . $fullName . ", you initiated a Wire Transfer of " . $currency . number_format((float)$amount, 2) . " on your " . $APP_NAME . " account. Use this OTP to authorize: " . $new_otp . ". Valid for 10 minutes. Never share this code.";
-                $sendSms->sendSmsCode($row['acct_phone'] ?? '', $messageText);
-            }
+            // STEP 2: Send OTP email BEFORE routing — always, regardless of billing_code
+            $APP_NAME  = $pageTitle;
             $emailBody = $sendMail->pinRequestTransfer($currency, $amount, $fullName, $new_otp, $APP_NAME, 'Wire Transfer');
-            $emailSubj  = "[Wire Transfer OTP] Your Authorization Code - $APP_NAME";
-            $email_message->send_mail($email, $emailBody, $emailSubj);
+            $emailSubj = "[Wire Transfer OTP] Your Authorization Code - $APP_NAME";
+            $mailSent  = $email_message->send_mail($email, $emailBody, $emailSubj);
+            error_log("[Wire OTP] Email sent=$mailSent to=$email");
 
-            // Route: billing_code=0 → straight to pin.php; else → COT fees first
+            if ($page['twillio_status'] == '1') {
+                $sms = "Dear $fullName, Wire Transfer OTP: $new_otp. Valid 10 min. Do NOT share.";
+                $sendSms->sendSmsCode($row['acct_phone'] ?? '', $sms);
+            }
+
+            // STEP 3: Save to temp_trans (non-fatal if it fails)
+            $trans_id = generateTxnRef();
+            try {
+                $sql = "INSERT INTO temp_trans (amount,trans_id,acct_id,bank_name,acct_name_id,acct_number,acct_type,acct_country,acct_swift,acct_routing,acct_remarks,trans_otp)
+                        VALUES(:amount,:trans_id,:acct_id,:bank_name,:acct_name,:acct_number,:acct_type,:acct_country,:acct_swift,:acct_routing,:acct_remarks,:trans_otp)";
+                $tranfered = $conn->prepare($sql);
+                $tranfered->execute([
+                    'amount'      => $amount,
+                    'trans_id'    => $trans_id,
+                    'acct_id'     => $account_id,
+                    'bank_name'   => $bank_name,
+                    'acct_name'   => $acct_name,
+                    'acct_number' => $acct_number,
+                    'acct_type'   => $acct_type,
+                    'acct_country'=> $acct_country,
+                    'acct_swift'  => $acct_swift,
+                    'acct_routing'=> $acct_routing,
+                    'acct_remarks'=> $acct_remarks,
+                    'trans_otp'   => $new_otp_int
+                ]);
+            } catch (Exception $te) {
+                error_log("[Wire OTP] temp_trans INSERT failed: " . $te->getMessage());
+                // Non-fatal — OTP is already saved and email sent; continue
+            }
+
+            // STEP 4: Route to pin.php or COT
             if ($page['billing_code'] == '0') {
                 $_SESSION['wire-transfer'] = $new_otp;
                 header("Location: ./pin.php");
@@ -154,8 +161,8 @@ if (isset($_POST['wire_transfer'])) {
                 exit;
             }
         } catch (Exception $e) {
-            error_log('[WireTransfer OTP Error] ' . $e->getMessage());
-            $_SESSION['flash_error'] = 'A system error occurred while processing your transfer request. Please try again or contact support if the issue persists.';
+            error_log('[WireTransfer OTP Fatal Error] ' . $e->getMessage());
+            $_SESSION['flash_error'] = 'A system error occurred: ' . $e->getMessage() . '. Please contact support.';
             header('Location: ./wire-transfer.php');
             exit;
         }
@@ -248,7 +255,7 @@ if (isset($_POST['pin_submit']) && !empty($_SESSION['wire-transfer'])) {
     if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
     $pin          = inputValidation($_POST['pin'] ?? '');
-    $oldPin       = $row['acct_otp'];   // compare raw (not double-encoded)
+    $oldPin       = (string)($row['acct_otp'] ?? '');  // cast int column to string for comparison
     $acct_amount  = (float)$row['acct_balance'];
     $account_id   = inputValidation($_POST['account_id'] ?? '');
     $amount       = (float)inputValidation($_POST['amount'] ?? '0');
@@ -406,7 +413,7 @@ if (isset($_POST['pin_submit']) && !empty($_SESSION['dom-transfer'])) {
     if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
     $pin         = inputValidation($_POST['acct_pin'] ?? $_POST['pin'] ?? '');
-    $oldPin      = $row['acct_otp'];   // compare raw (not double-encoded)
+    $oldPin      = (string)($row['acct_otp'] ?? '');  // cast int column to string for comparison
     $acct_amount = (float)$row['acct_balance'];
     $account_id  = inputValidation($_POST['account_id'] ?? '');
     $amount      = (float)inputValidation($_POST['amount'] ?? '0');
