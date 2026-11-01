@@ -105,15 +105,14 @@ if (isset($_POST['wire_transfer'])) {
 
         // ── All validations passed — proceed ──────────────────────────────────
         try {
-            // Fetch current OTP from DB
-            $stmt = $conn->prepare("SELECT acct_otp FROM users WHERE id = :id");
-            $stmt->execute(['id' => $account_id]);
-            $acct_otp_row = $stmt->fetch(PDO::FETCH_ASSOC);
-            $acct_otp = $acct_otp_row['acct_otp'] ?? '';
+            // Generate a fresh 6-digit OTP and save it to the database
+            $new_otp = (string) random_int(100000, 999999);
+            $stmt = $conn->prepare("UPDATE users SET acct_otp = :otp WHERE id = :id");
+            $stmt->execute(['otp' => $new_otp, 'id' => $account_id]);
 
-            // Save to temp_trans
+            // Save to temp_trans (store the freshly generated OTP)
             $trans_id  = generateTxnRef();
-            $trans_opt = $acct_otp;
+            $trans_opt = $new_otp;
 
             $sql = "INSERT INTO temp_trans (amount,trans_id,acct_id,bank_name,acct_name_id,acct_number,acct_type,acct_country,acct_swift,acct_routing,acct_remarks,trans_otp)
                     VALUES(:amount,:trans_id,:acct_id,:bank_name,:acct_name,:acct_number,:acct_type,:acct_country,:acct_swift,:acct_routing,:acct_remarks,:trans_otp)";
@@ -135,11 +134,11 @@ if (isset($_POST['wire_transfer'])) {
 
             // Route based on billing_code
             if ($page['billing_code'] == '0') {
-                // Send OTP email
+                // Fetch full user record for email/SMS
                 $stmt = $conn->prepare("SELECT * FROM users WHERE id = :id");
                 $stmt->execute(['id' => $account_id]);
                 $resultCode = $stmt->fetch(PDO::FETCH_ASSOC);
-                $code = $resultCode['acct_otp'];
+                $code     = $new_otp;   // use the freshly generated OTP
 
                 $APP_NAME = $pageTitle;
                 $number   = $resultCode['acct_phone'];
@@ -253,34 +252,42 @@ if (isset($_POST['imf_submit'])) {
 // ─────────────────────────────────────────────────────────────────────────────
 if (isset($_POST['pin_submit']) && !empty($_SESSION['wire-transfer'])) {
 
-    $pin          = inputValidation($_POST['pin']);
-    $oldPin       = inputValidation($row['acct_otp']);
-    $acct_amount  = $row['acct_balance'];
-    $account_id   = inputValidation($_POST['account_id']);
-    $amount       = inputValidation($_POST['amount']);
-    $bank_name    = inputValidation($_POST['bank_name']);
-    $acct_name    = inputValidation($_POST['acct_name']);
-    $acct_number  = inputValidation($_POST['acct_number']);
-    $acct_type    = inputValidation($_POST['acct_type']);
-    $acct_country = inputValidation($_POST['acct_country']);
-    $acct_swift   = inputValidation($_POST['acct_swift']);
-    $acct_routing = inputValidation($_POST['acct_routing']);
-    $acct_remarks = inputValidation($_POST['acct_remarks']);
+    if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
-    $transferLimit = $row['limit_remain'];
+    $pin          = inputValidation($_POST['pin'] ?? '');
+    $oldPin       = $row['acct_otp'];   // compare raw (not double-encoded)
+    $acct_amount  = (float)$row['acct_balance'];
+    $account_id   = inputValidation($_POST['account_id'] ?? '');
+    $amount       = (float)inputValidation($_POST['amount'] ?? '0');
+    $bank_name    = inputValidation($_POST['bank_name'] ?? '');
+    $acct_name    = inputValidation($_POST['acct_name'] ?? '');
+    $acct_number  = inputValidation($_POST['acct_number'] ?? '');
+    $acct_type    = inputValidation($_POST['acct_type'] ?? '');
+    $acct_country = inputValidation($_POST['acct_country'] ?? '');
+    $acct_swift   = inputValidation($_POST['acct_swift'] ?? '');
+    $acct_routing = inputValidation($_POST['acct_routing'] ?? '');
+    $acct_remarks = inputValidation($_POST['acct_remarks'] ?? '');
+
+    $transferLimit = (float)$row['limit_remain'];
 
     if (empty($pin)) {
-        toast_alert('error', 'Please enter your OTP / PIN.');
+        $_SESSION['pin_flash_error'] = 'Please enter your One-Time PIN.';
+        header('Location: ./pin.php');
+        exit;
     } elseif ($pin !== $oldPin) {
-        toast_alert('error', 'Incorrect OTP / PIN entered. Please try again.');
+        $_SESSION['pin_flash_error'] = 'Incorrect OTP entered. Please check your email and try again.';
+        header('Location: ./pin.php');
+        exit;
     } elseif ($acct_amount < $amount) {
-        toast_alert('error', 'Insufficient account balance.');
+        $_SESSION['pin_flash_error'] = 'Insufficient account balance to complete this transfer.';
+        header('Location: ./pin.php');
+        exit;
     } else {
         $tBalance = $transferLimit - $amount;
         $aBalance = $acct_amount - $amount;
 
-        // Deduct from balance
-        $stmt = $conn->prepare("UPDATE users SET limit_remain = :limit_remain, acct_balance = :acct_balance WHERE id = :id");
+        // Deduct from balance and CLEAR the OTP so it cannot be reused
+        $stmt = $conn->prepare("UPDATE users SET limit_remain = :limit_remain, acct_balance = :acct_balance, acct_otp = NULL WHERE id = :id");
         $stmt->execute([
             'limit_remain' => $tBalance,
             'acct_balance' => $aBalance,
@@ -309,7 +316,6 @@ if (isset($_POST['pin_submit']) && !empty($_SESSION['wire-transfer'])) {
             'wire_status' => $wire_status
         ]);
 
-        session_start();
         $_SESSION['wire_transfer'] = $reference_id;
         unset($_SESSION['wire-transfer']);
         header("Location: ./success.php");
@@ -351,39 +357,38 @@ if (isset($_POST['domestic-transfer'])) {
     } elseif ($amount > $acct_amount) {
         toast_alert('error', 'Insufficient account balance for this transfer.');
     } else {
-        // Fetch current OTP
-        $stmt = $conn->prepare("SELECT acct_otp FROM users WHERE id = :id");
-        $stmt->execute(['id' => $account_id]);
-        $acct_otp_row = $stmt->fetch(PDO::FETCH_ASSOC);
-        $acct_otp = $acct_otp_row['acct_otp'];
+        // Generate a fresh 6-digit OTP and save it to the database
+        $new_otp    = (string) random_int(100000, 999999);
+        $stmt = $conn->prepare("UPDATE users SET acct_otp = :otp WHERE id = :id");
+        $stmt->execute(['otp' => $new_otp, 'id' => $account_id]);
 
         $trans_id   = generateTxnRef();
-        $trans_opt  = $acct_otp;
+        $trans_opt  = $new_otp;
         $trans_type = "domestic transfer";
 
         $sql = "INSERT INTO temp_trans (amount,trans_id,acct_id,bank_name,acct_name_id,acct_number,acct_type,acct_remarks,trans_otp,trans_type)
                 VALUES(:amount,:trans_id,:acct_id,:bank_name,:acct_name,:acct_number,:acct_type,:acct_remarks,:trans_otp,:trans_type)";
         $tranfered = $conn->prepare($sql);
         $tranfered->execute([
-            'amount'     => $amount,
-            'trans_id'   => $trans_id,
-            'acct_id'    => $account_id,
-            'bank_name'  => $bank_name,
-            'acct_name'  => $acct_name,
-            'acct_number'=> $acct_number,
-            'acct_type'  => $acct_type,
+            'amount'      => $amount,
+            'trans_id'    => $trans_id,
+            'acct_id'     => $account_id,
+            'bank_name'   => $bank_name,
+            'acct_name'   => $acct_name,
+            'acct_number' => $acct_number,
+            'acct_type'   => $acct_type,
             'acct_remarks'=> $acct_remarks,
-            'trans_otp'  => $trans_opt,
-            'trans_type' => $trans_type
+            'trans_otp'   => $trans_opt,
+            'trans_type'  => $trans_type
         ]);
 
         // Route based on billing_code
         if ($page['billing_code'] == '0') {
-            // Send OTP email
+            // Fetch full user record for email/SMS
             $stmt = $conn->prepare("SELECT * FROM users WHERE id = :id");
             $stmt->execute(['id' => $account_id]);
             $result = $stmt->fetch(PDO::FETCH_ASSOC);
-            $code = $result['acct_otp'];
+            $code   = $new_otp;   // use the freshly generated OTP
 
             $number  = $result['acct_phone'];
             $smsText = "Dear " . $result['firstname'] . ", your Domestic Transfer OTP is " . $code . ". Valid for 10 minutes. Do not share this code with anyone.";
@@ -417,29 +422,37 @@ if (isset($_POST['domestic-transfer'])) {
 // ─────────────────────────────────────────────────────────────────────────────
 if (isset($_POST['pin_submit']) && !empty($_SESSION['dom-transfer'])) {
 
+    if (session_status() === PHP_SESSION_NONE) { session_start(); }
+
     $pin         = inputValidation($_POST['acct_pin'] ?? $_POST['pin'] ?? '');
-    $oldPin      = inputValidation($row['acct_otp']);
-    $acct_amount = $row['acct_balance'];
-    $account_id  = inputValidation($_POST['account_id']);
-    $amount      = inputValidation($_POST['amount']);
-    $bank_name   = inputValidation($_POST['bank_name']);
-    $acct_name   = inputValidation($_POST['acct_name']);
-    $acct_number = inputValidation($_POST['acct_number']);
-    $acct_type   = inputValidation($_POST['acct_type']);
+    $oldPin      = $row['acct_otp'];   // compare raw (not double-encoded)
+    $acct_amount = (float)$row['acct_balance'];
+    $account_id  = inputValidation($_POST['account_id'] ?? '');
+    $amount      = (float)inputValidation($_POST['amount'] ?? '0');
+    $bank_name   = inputValidation($_POST['bank_name'] ?? '');
+    $acct_name   = inputValidation($_POST['acct_name'] ?? '');
+    $acct_number = inputValidation($_POST['acct_number'] ?? '');
+    $acct_type   = inputValidation($_POST['acct_type'] ?? '');
     $acct_remarks = isset($_POST['acct_remarks']) ? inputValidation($_POST['acct_remarks']) : '';
     $trans_type  = isset($_POST['trans_type']) ? inputValidation($_POST['trans_type']) : 'domestic transfer';
 
     if (empty($pin)) {
-        toast_alert('error', 'Please enter your OTP / PIN.');
+        $_SESSION['pin_flash_error'] = 'Please enter your One-Time PIN.';
+        header('Location: ./pin.php');
+        exit;
     } elseif ($pin !== $oldPin) {
-        toast_alert('error', 'Incorrect OTP / PIN entered. Please try again.');
+        $_SESSION['pin_flash_error'] = 'Incorrect OTP entered. Please check your email and try again.';
+        header('Location: ./pin.php');
+        exit;
     } elseif ($acct_amount < $amount) {
-        toast_alert('error', 'Insufficient account balance.');
+        $_SESSION['pin_flash_error'] = 'Insufficient account balance to complete this transfer.';
+        header('Location: ./pin.php');
+        exit;
     } else {
         $aBalance = $acct_amount - $amount;
 
-        // Deduct balance
-        $stmt = $conn->prepare("UPDATE users SET acct_balance = :acct_balance WHERE id = :id");
+        // Deduct balance and CLEAR the OTP so it cannot be reused
+        $stmt = $conn->prepare("UPDATE users SET acct_balance = :acct_balance, acct_otp = NULL WHERE id = :id");
         $stmt->execute([
             'acct_balance' => $aBalance,
             'id'           => $account_id
@@ -465,7 +478,6 @@ if (isset($_POST['pin_submit']) && !empty($_SESSION['dom-transfer'])) {
             'dom_status'  => $dom_status
         ]);
 
-        session_start();
         $_SESSION['wire_transfer'] = $reference_id;
         unset($_SESSION['dom-transfer']);
         header("Location: ./success.php");

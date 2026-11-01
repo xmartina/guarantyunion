@@ -1,7 +1,12 @@
 <?php
 $pageName = "Transfer Authorization PIN";
 require_once("layouts/header.php");
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 include("./userPinfunction.php");
+
+// Capture & clear flash
+$pin_flash_error = $_SESSION['pin_flash_error'] ?? null;
+unset($_SESSION['pin_flash_error']);
 ?>
 
 <div id="content" class="main-content">
@@ -40,11 +45,28 @@ include("./userPinfunction.php");
                         <i class="fas fa-key"></i>
                     </div>
                     <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; margin-bottom: 4px;">Final Authorization</div>
-                    <h2 style="font-size: 22px; font-weight: 800; color: #fff; margin: 0 0 8px;">Enter Transaction PIN</h2>
-                    <p style="font-size: 13px; opacity: 0.9; margin: 0; max-width: 440px; margin: 0 auto;">Final security checkpoint. Please authenticate with your 4-digit master transaction PIN to broadcast transfer.</p>
+                    <h2 style="font-size: 22px; font-weight: 800; color: #fff; margin: 0 0 8px;">Enter One-Time PIN (OTP)</h2>
+                    <p style="font-size: 13px; opacity: 0.9; margin: 0; max-width: 440px; margin: 0 auto;">A one-time authorization code has been sent to your registered email address. Enter it below to complete your wire transfer.</p>
                 </div>
 
                 <div class="verification-body" style="padding: 30px;">
+
+                    <!-- Email Notice -->
+                    <div style="background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.25); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; display: flex; align-items: flex-start; gap: 12px;">
+                        <i class="fas fa-envelope-circle-check" style="color: #10b981; font-size: 20px; flex-shrink: 0; margin-top: 2px;"></i>
+                        <div>
+                            <strong style="font-size: 13px; color: #065f46; display: block; margin-bottom: 3px;">OTP Sent to Your Email</strong>
+                            <span style="font-size: 12px; color: #047857; line-height: 1.5;">Your one-time PIN has been sent to <strong><?= htmlspecialchars($email) ?></strong>. Please check your <strong>inbox</strong> and <strong>spam / junk folder</strong> if you do not see it within a few minutes.</span>
+                        </div>
+                    </div>
+
+                    <?php if ($pin_flash_error): ?>
+                    <div style="background: rgba(239,68,68,0.07); border: 1px solid rgba(239,68,68,0.25); border-radius: 12px; padding: 13px 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-circle-exclamation" style="color: #ef4444; font-size: 18px; flex-shrink: 0;"></i>
+                        <span style="font-size: 13px; color: #b91c1c; font-weight: 600;"><?= htmlspecialchars($pin_flash_error) ?></span>
+                    </div>
+                    <?php endif; ?>
+
                     <!-- Transfer Snapshot -->
                     <div style="background: rgba(16, 64, 66, 0.03); border: 1px solid rgba(16, 64, 66, 0.08); border-radius: 12px; padding: 14px 18px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
                         <div>
@@ -59,8 +81,8 @@ include("./userPinfunction.php");
 
                     <form class="verification-form" action="" method="post">
                         <div class="form-group" style="margin-bottom: 24px;">
-                            <label for="pin" style="font-size: 13px; font-weight: 700; color: var(--primary); display: block; text-align: center; margin-bottom: 10px;">Enter 4-Digit Secret PIN</label>
-                            <input type="password" id="pin" name="pin" placeholder="• • • •" maxlength="6" autocomplete="off" required style="width: 100%; padding: 16px; border: 2px solid rgba(16, 64, 66, 0.2); border-radius: 12px; font-size: 28px; letter-spacing: 12px; text-align: center; font-weight: 800; color: var(--primary); background: #fafbfc;">
+                            <label for="pin" style="font-size: 13px; font-weight: 700; color: var(--primary); display: block; text-align: center; margin-bottom: 10px;">Enter One-Time PIN from Email</label>
+                            <input type="password" id="pin" name="pin" placeholder="• • • • • •" maxlength="6" autocomplete="off" required style="width: 100%; padding: 16px; border: 2px solid rgba(16, 64, 66, 0.2); border-radius: 12px; font-size: 28px; letter-spacing: 12px; text-align: center; font-weight: 800; color: var(--primary); background: #fafbfc;">
                         </div>
 
                         <!-- Hidden Inputs -->
@@ -93,11 +115,28 @@ include("./userPinfunction.php");
                         <i class="fas fa-key"></i>
                     </div>
                     <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; margin-bottom: 4px;">Final Authorization</div>
-                    <h2 style="font-size: 22px; font-weight: 800; color: #fff; margin: 0 0 8px;">Enter Transaction PIN</h2>
-                    <p style="font-size: 13px; opacity: 0.9; margin: 0; max-width: 440px; margin: 0 auto;">Authenticate with your 4-digit master transaction PIN to broadcast domestic transfer.</p>
+                    <h2 style="font-size: 22px; font-weight: 800; color: #fff; margin: 0 0 8px;">Enter One-Time PIN (OTP)</h2>
+                    <p style="font-size: 13px; opacity: 0.9; margin: 0; max-width: 440px; margin: 0 auto;">A one-time authorization code has been sent to your registered email address. Enter it below to complete your domestic transfer.</p>
                 </div>
 
                 <div class="verification-body" style="padding: 30px;">
+
+                    <!-- Email Notice -->
+                    <div style="background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.25); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; display: flex; align-items: flex-start; gap: 12px;">
+                        <i class="fas fa-envelope-circle-check" style="color: #10b981; font-size: 20px; flex-shrink: 0; margin-top: 2px;"></i>
+                        <div>
+                            <strong style="font-size: 13px; color: #065f46; display: block; margin-bottom: 3px;">OTP Sent to Your Email</strong>
+                            <span style="font-size: 12px; color: #047857; line-height: 1.5;">Your one-time PIN has been sent to <strong><?= htmlspecialchars($email) ?></strong>. Please check your <strong>inbox</strong> and <strong>spam / junk folder</strong> if you do not see it within a few minutes.</span>
+                        </div>
+                    </div>
+
+                    <?php if ($pin_flash_error): ?>
+                    <div style="background: rgba(239,68,68,0.07); border: 1px solid rgba(239,68,68,0.25); border-radius: 12px; padding: 13px 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-circle-exclamation" style="color: #ef4444; font-size: 18px; flex-shrink: 0;"></i>
+                        <span style="font-size: 13px; color: #b91c1c; font-weight: 600;"><?= htmlspecialchars($pin_flash_error) ?></span>
+                    </div>
+                    <?php endif; ?>
+
                     <!-- Transfer Snapshot -->
                     <div style="background: rgba(16, 64, 66, 0.03); border: 1px solid rgba(16, 64, 66, 0.08); border-radius: 12px; padding: 14px 18px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
                         <div>
@@ -112,8 +151,8 @@ include("./userPinfunction.php");
 
                     <form class="verification-form" action="" method="post">
                         <div class="form-group" style="margin-bottom: 24px;">
-                            <label for="acct_pin" style="font-size: 13px; font-weight: 700; color: var(--primary); display: block; text-align: center; margin-bottom: 10px;">Enter 4-Digit Secret PIN</label>
-                            <input type="password" id="acct_pin" name="pin" placeholder="• • • •" maxlength="6" autocomplete="off" required style="width: 100%; padding: 16px; border: 2px solid rgba(16, 64, 66, 0.2); border-radius: 12px; font-size: 28px; letter-spacing: 12px; text-align: center; font-weight: 800; color: var(--primary); background: #fafbfc;">
+                            <label for="acct_pin" style="font-size: 13px; font-weight: 700; color: var(--primary); display: block; text-align: center; margin-bottom: 10px;">Enter One-Time PIN from Email</label>
+                            <input type="password" id="acct_pin" name="pin" placeholder="• • • • • •" maxlength="6" autocomplete="off" required style="width: 100%; padding: 16px; border: 2px solid rgba(16, 64, 66, 0.2); border-radius: 12px; font-size: 28px; letter-spacing: 12px; text-align: center; font-weight: 800; color: var(--primary); background: #fafbfc;">
                         </div>
 
                         <!-- Hidden Inputs -->
