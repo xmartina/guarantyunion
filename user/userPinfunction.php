@@ -325,7 +325,7 @@ if (isset($_POST['pin_submit']) && !empty($_SESSION['wire-transfer'])) {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // DOMESTIC TRANSFER — initial form submission
-// Routes: billing_code='0' → OTP/PIN ; else → COT → TAX → IMF → PIN
+// Routes: ALWAYS → OTP/PIN (COT/TAX/IMF steps are for wire transfers only)
 // ─────────────────────────────────────────────────────────────────────────────
 if (isset($_POST['domestic-transfer'])) {
 
@@ -381,7 +381,7 @@ if (isset($_POST['domestic-transfer'])) {
             'trans_type'  => $trans_type
         ]);
 
-        // ── ALWAYS send OTP email immediately, regardless of routing path ──
+        // ── Always send OTP email for domestic transfer ──
         $APP_NAME = $pageTitle;
         $smsText  = "Dear " . $fullName . ", your Domestic Transfer OTP is " . $new_otp . ". Valid for 10 minutes. Do not share this code with anyone.";
         if ($page['twillio_status'] == '1') {
@@ -391,16 +391,10 @@ if (isset($_POST['domestic-transfer'])) {
         $emailSubj = "[Domestic Transfer OTP] Your Authorization Code - $APP_NAME";
         $email_message->send_mail($email, $emailBody, $emailSubj);
 
-        // Route: billing_code=0 → straight to pin.php; else → COT fees first
-        if ($page['billing_code'] == '0') {
-            $_SESSION['dom-transfer'] = $new_otp;
-            header("Location: ./pin.php");
-            exit;
-        } else {
-            $_SESSION['dom-transfer'] = $account_id;
-            header("Location: ./cot.php");
-            exit;
-        }
+        // Domestic transfer always routes directly to OTP/PIN page (no COT/TAX/IMF)
+        $_SESSION['dom-transfer'] = $new_otp;
+        header("Location: ./pin.php");
+        exit;
     }
 }
 

@@ -14,6 +14,18 @@ unset($_SESSION['pin_flash_error']);
 
         <div class="verification-container" style="max-width: 580px; margin: 40px auto;">
             <!-- Progress Tracker -->
+            <?php if (!empty($_SESSION['dom-transfer'])): ?>
+            <!-- Domestic Transfer: single OTP step only -->
+            <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 25px; padding: 0 10px;">
+                <div style="text-align: center;">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: var(--accent); font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; margin: 0 auto 6px; box-shadow: 0 0 0 3px rgba(175, 255, 26, 0.4);">
+                        <i class="fas fa-key" style="font-size: 15px;"></i>
+                    </div>
+                    <span style="font-size: 12px; font-weight: 700; color: var(--primary);">OTP Authorization</span>
+                </div>
+            </div>
+            <?php else: ?>
+            <!-- Wire Transfer: full multi-step progress (COT → TAX → IMF → PIN) -->
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; padding: 0 10px;">
                 <div style="text-align: center; flex: 1;">
                     <div style="width: 32px; height: 32px; border-radius: 50%; background: #28a745; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; margin: 0 auto 6px;"><i class="fas fa-check" style="font-size: 11px;"></i></div>
@@ -35,6 +47,7 @@ unset($_SESSION['pin_flash_error']);
                     <span style="font-size: 11px; font-weight: 700; color: var(--primary);">Final PIN</span>
                 </div>
             </div>
+            <?php endif; ?>
 
             <!-- Card -->
             <div class="verification-card" style="background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(16, 64, 66, 0.1); border: 1px solid rgba(16, 64, 66, 0.08);">

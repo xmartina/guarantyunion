@@ -226,22 +226,22 @@ if ($hour < 12) {
             
             <div class="quick-actions-grid">
                 <!-- Action 1: Domestic Transfer -->
-                <div class="quick-action-card" onclick="checkKycBeforeAction(event, '../user/domestic-transfer.php')">
+                <a href="../user/domestic-transfer.php" onclick="return checkKycBeforeAction(event, '../user/domestic-transfer.php')" class="quick-action-card" style="text-decoration:none; display:block; cursor:pointer;">
                     <div class="action-icon-wrap">
                         <i class="fas fa-arrow-right-arrow-left"></i>
                     </div>
                     <div class="action-title">Domestic Transfer</div>
                     <div class="action-hint">Local routing transfer</div>
-                </div>
+                </a>
 
                 <!-- Action 2: Wire Transfer -->
-                <div class="quick-action-card" onclick="checkKycBeforeAction(event, '../user/wire-transfer.php')">
+                <a href="../user/wire-transfer.php" onclick="return checkKycBeforeAction(event, '../user/wire-transfer.php')" class="quick-action-card" style="text-decoration:none; display:block; cursor:pointer;">
                     <div class="action-icon-wrap" style="background: linear-gradient(135deg, #072615 0%, #104042 100%);">
                         <i class="fas fa-globe"></i>
                     </div>
                     <div class="action-title">Wire Transfer</div>
                     <div class="action-hint">International SWIFT transfer</div>
-                </div>
+                </a>
 
                 <!-- Action 3: Deposit -->
                 <div class="quick-action-card" onclick="location.href='../user/deposit.php'">
