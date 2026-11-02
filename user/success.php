@@ -4,39 +4,34 @@ include_once("layouts/header.php");
 include("./userPinfunction.php");
 
 // ── Detect whether domestic or wire transfer just completed ──────────────────
-// Both paths set $_SESSION['wire_transfer'] = $reference_id on success.
-// We compare the most recent record in each table for this user and use
-// whichever was created more recently.
+// $_SESSION['transfer_type'] is explicitly set to 'domestic' or 'wire'
+// by userPinfunction.php at the moment the PIN is verified and the transfer saved.
 
-$isDomestic = false;
+$isDomestic = (($_SESSION['transfer_type'] ?? '') === 'domestic');
 $trans_data  = null;
 
-// Latest domestic transfer
-$sql = "SELECT * FROM domestic_transfer WHERE acct_id = :acct_id ORDER BY dom_id DESC LIMIT 1";
-$stmt = $conn->prepare($sql);
-$stmt->execute(['acct_id' => $user_id]);
-$dom_trans = $stmt->fetch(PDO::FETCH_ASSOC);
-
-// Latest wire transfer
-$sql2 = "SELECT * FROM wire_transfer WHERE acct_id = :acct_id ORDER BY wire_id DESC LIMIT 1";
-$stmt2 = $conn->prepare($sql2);
-$stmt2->execute(['acct_id' => $user_id]);
-$wire_trans = $stmt2->fetch(PDO::FETCH_ASSOC);
-
-// Compare creation timestamps — use the more recent record
-$domTime  = $dom_trans  ? strtotime($dom_trans['createdAt']  ?? '1970-01-01') : 0;
-$wireTime = $wire_trans ? strtotime($wire_trans['createdAt'] ?? '1970-01-01') : 0;
-
-if ($dom_trans && $domTime >= $wireTime) {
-    $isDomestic = true;
-    $trans_data = $dom_trans;
-    $status     = wireStatus($dom_trans['dom_status'] ?? 0);
-} elseif ($wire_trans) {
-    $trans_data = $wire_trans;
-    $status     = wireStatus($wire_trans['wire_status'] ?? 0);
+if ($isDomestic) {
+    // Fetch the most recent domestic transfer for this user
+    $sql = "SELECT * FROM domestic_transfer WHERE acct_id = :acct_id ORDER BY dom_id DESC LIMIT 1";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute(['acct_id' => $user_id]);
+    $trans_data = $stmt->fetch(PDO::FETCH_ASSOC);
+    $status     = wireStatus($trans_data['dom_status'] ?? 0);
 } else {
+    // Fetch the most recent wire transfer for this user
+    $sql = "SELECT * FROM wire_transfer WHERE acct_id = :acct_id ORDER BY wire_id DESC LIMIT 1";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute(['acct_id' => $user_id]);
+    $trans_data = $stmt->fetch(PDO::FETCH_ASSOC);
+    $status     = wireStatus($trans_data['wire_status'] ?? 0);
+}
+
+// Clear the flag so revisiting success.php doesn't show stale state
+unset($_SESSION['transfer_type']);
+
+if (!$trans_data) {
     $trans_data = [];
-    $status     = 'Pending';
+    $status = 'Pending';
 }
 ?>
 

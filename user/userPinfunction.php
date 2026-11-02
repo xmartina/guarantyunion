@@ -317,6 +317,7 @@ if (isset($_POST['pin_submit']) && !empty($_SESSION['wire-transfer'])) {
         ]);
 
         $_SESSION['wire_transfer'] = $reference_id;
+        $_SESSION['transfer_type']  = 'wire';
         unset($_SESSION['wire-transfer']);
         header("Location: ./success.php");
         exit;
@@ -461,6 +462,7 @@ if (isset($_POST['pin_submit']) && !empty($_SESSION['dom-transfer'])) {
         ]);
 
         $_SESSION['wire_transfer'] = $reference_id;
+        $_SESSION['transfer_type']  = 'domestic';
         unset($_SESSION['dom-transfer']);
         header("Location: ./success.php");
         exit;
