@@ -1,1 +1,1 @@
-<script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=CWgcDdsPK2Jd"></script>
+<script src="//code.jivosite.com/widget/d47T57V3yI" async></script>

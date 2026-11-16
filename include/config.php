@@ -1,9 +1,9 @@
 <?php
 error_reporting(E_ALL);
 ini_set('display_errors', 0);
-define("WEB_TITLE","Heritage Crown Credit Union"); // Change Bank Name
-define("WEB_URL","https://heritagecrowncu.com"); // Change No "/" Ending splash
-define("WEB_EMAIL","info@heritagecrowncu.com"); // Change Your Website Email
+define("WEB_TITLE","Luminous Capital PLC"); // Change Bank Name
+define("WEB_URL","https://luminouscapitalplc.com"); // Change No "/" Ending splash
+define("WEB_EMAIL","info@luminouscapitalplc.com"); // Change Your Website Email
 
 if (!defined('BASE_PATH')) {
     define('BASE_PATH', dirname(__DIR__) . '/');
@@ -29,10 +29,10 @@ $siteAddress = "";
 // ─────────────────────────────────────────────────────────────────────────────
 // SMTP EMAIL SETTINGS — update these values to match your mail server / host
 // ─────────────────────────────────────────────────────────────────────────────
-define("SMTP_HOST", "mail.heritagecrowncu.com");   // Your SMTP host / mail server
+define("SMTP_HOST", "mail.luminouscapitalplc.com");   // Your SMTP host / mail server
 define("SMTP_PORT", 587);                          // Port: 465 (SSL) | 587 (TLS)
-define("SMTP_USER", "info@heritagecrowncu.com");    // SMTP login username / email
-define("SMTP_PASS", "Heritage1961");    // SMTP password — keep this private
+define("SMTP_USER", "info@luminouscapitalplc.com");    // SMTP login username / email
+define("SMTP_PASS", "mYbnkPass@874G4");    // SMTP password — keep this private
 define("SMTP_ENC",  "tls");                        // Encryption: "ssl" or "tls"
 define("SMTP_FROM_NAME", WEB_TITLE);               // Sender display name (uses site name)
 
@@ -41,8 +41,8 @@ define("SMTP_FROM_NAME", WEB_TITLE);               // Sender display name (uses 
 // Get your free keys at: https://www.google.com/recaptcha/admin/create
 // Choose "reCAPTCHA v2 → I'm not a robot"
 // ─────────────────────────────────────────────────────────────────────────────
-define("RECAPTCHA_SITE_KEY",   "6Lch4-4tAAAAANZTBcpBd_Dxf1HEuy-5kavUPtLP");   // Public site key  (used in HTML)
-define("RECAPTCHA_SECRET_KEY", "6Lch4-4tAAAAANOKNG3eWuDYBAJL9evdzBc_NiJk"); // Private secret key (used server-side)
+define("RECAPTCHA_SITE_KEY",   "6LeLFiMuAAAAAKNQfyJcKjbFttNIpmLZWHGPyg9y");   // Public site key  (used in HTML)
+define("RECAPTCHA_SECRET_KEY", "6LeLFiMuAAAAABD5sMH6R2toCuFP9j1BQnePduV2"); // Private secret key (used server-side)
 
 
 
