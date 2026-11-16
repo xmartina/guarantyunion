@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Oct 21, 2026 at 02:04 AM
+-- Generation Time: Nov 16, 2026 at 05:25 AM
 -- Server version: 10.6.28-MariaDB-cll-lve
--- PHP Version: 8.1.33
+-- PHP Version: 8.3.36
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -1374,7 +1374,59 @@ INSERT INTO `audit_logs` (`id`, `user_id`, `device`, `ipAddress`, `datenow`) VAL
 (1306, 274, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36', '102.90.97.90', '2026-10-10 18:24:47'),
 (1307, 275, 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', '129.222.206.248', '2026-10-10 23:45:43'),
 (1308, 276, 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', '129.222.206.248', '2026-10-11 01:47:58'),
-(1309, 197, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36', '102.90.100.171', '2026-10-14 12:28:59');
+(1309, 197, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36', '102.90.100.171', '2026-10-14 12:28:59'),
+(1310, 197, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36', '102.90.98.92', '2026-10-21 06:23:43'),
+(1311, 280, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36', '102.90.103.83', '2026-10-21 06:36:26'),
+(1312, 282, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/29.0 Chrome/136.0.0.0 Mobile Safari/537.36', '105.116.7.106', '2026-10-21 08:31:53'),
+(1313, 280, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', '102.90.116.36', '2026-10-28 23:40:16'),
+(1314, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.13.47', '2026-10-29 07:47:11'),
+(1315, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.13.47', '2026-10-29 07:50:08'),
+(1316, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.13.47', '2026-10-29 08:11:54'),
+(1317, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.14.56', '2026-10-29 09:44:42'),
+(1318, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.7.179', '2026-10-30 08:09:47'),
+(1319, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.14.18', '2026-10-30 09:49:53'),
+(1320, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.14.18', '2026-10-30 16:14:01'),
+(1321, 280, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', '102.90.98.239', '2026-10-31 23:12:22'),
+(1322, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.3.69', '2026-11-01 06:28:46'),
+(1323, 280, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', '102.90.45.98', '2026-11-01 06:42:23'),
+(1324, 280, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', '102.90.45.98', '2026-11-01 07:32:23'),
+(1325, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.3.69', '2026-11-01 07:41:19'),
+(1326, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.3.69', '2026-11-01 07:56:15'),
+(1327, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/29.0 Chrome/136.0.0.0 Mobile Safari/537.36', '105.116.7.115', '2026-11-02 06:49:36'),
+(1328, 280, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', '185.238.28.61', '2026-11-02 15:39:00'),
+(1329, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.11.179', '2026-11-02 16:08:42'),
+(1330, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.9.237', '2026-11-03 04:39:44'),
+(1331, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.13.1', '2026-11-03 09:22:10'),
+(1332, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-03 11:48:01'),
+(1333, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-03 11:52:31'),
+(1334, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-03 11:59:04'),
+(1335, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-03 12:36:09'),
+(1336, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-03 14:26:13'),
+(1337, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.10.21', '2026-11-03 14:46:12'),
+(1338, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-03 15:27:41'),
+(1339, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-03 17:44:48'),
+(1340, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-04 08:28:09'),
+(1341, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-04 10:21:04'),
+(1342, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-04 11:20:27'),
+(1343, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-04 11:43:28'),
+(1344, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.12.171', '2026-11-04 11:51:45'),
+(1345, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.12.171', '2026-11-04 12:07:25'),
+(1346, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-04 12:20:07');
+INSERT INTO `audit_logs` (`id`, `user_id`, `device`, `ipAddress`, `datenow`) VALUES
+(1347, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-04 13:16:47'),
+(1348, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-04 14:58:45'),
+(1349, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-04 15:22:35'),
+(1350, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-04 16:58:37'),
+(1351, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.113.12.204', '2026-11-04 18:48:22'),
+(1352, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-05 20:31:47'),
+(1353, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.13.228', '2026-11-06 11:04:54'),
+(1354, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.13.228', '2026-11-06 11:21:24'),
+(1355, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-06 17:15:41'),
+(1356, 284, 'Mozilla/5.0 (Android 12; Mobile; rv:156.0) Gecko/156.0 Firefox/156.0', '105.116.7.208', '2026-11-07 11:37:28'),
+(1357, 283, 'Mozilla/5.0 (Linux; U; Android 15; nl-be; SM-G998B Build/AP3A.240905.015.A2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.5970.168 Mobile Safari/537.36 HeyTapBrowser/45.14.9.1', '78.21.255.42', '2026-11-09 14:12:57'),
+(1358, 283, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36', '105.116.3.35', '2026-11-09 20:27:23'),
+(1359, 284, 'Mozilla/5.0 (Android 12; Mobile; rv:156.0) Gecko/156.0 Firefox/156.0', '105.116.12.243', '2026-11-12 07:13:06'),
+(1360, 284, 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Mobile Safari/537.36', '2603:8081:4500:533:53a0:5c64:23a:ed27', '2026-11-14 04:17:03');
 
 -- --------------------------------------------------------
 
@@ -1480,6 +1532,18 @@ CREATE TABLE `domestic_transfer` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
+--
+-- Dumping data for table `domestic_transfer`
+--
+
+INSERT INTO `domestic_transfer` (`dom_id`, `acct_id`, `refrence_id`, `amount`, `bank_name`, `acct_name`, `acct_number`, `trans_type`, `acct_type`, `acct_remarks`, `dom_status`, `created_at`) VALUES
+(1, 280, 'SJQCZ2U5', 233, 'Bank of America', 'Jane Smith', 2147483647, 'domestic transfer', 'Savings', '33', 0, '2026-11-02 10:40:24'),
+(2, 280, 'HH6G5QJC', 232, 'Chase Bank', 'John Doe', 2147483647, 'domestic transfer', 'Checking', '22', 0, '2026-11-02 10:46:49'),
+(3, 280, 'HCH2Y68B', 33, 'Bank of America', 'Jane Smith', 2147483647, 'domestic transfer', 'Savings', 'er', 0, '2026-11-02 11:06:48'),
+(4, 283, 'RTGJJ5PA', 500, 'Wells Fargo', 'Robert Johnson', 2147483647, 'domestic transfer', 'Savings', 'Payment', 0, '2026-11-02 11:12:46'),
+(5, 283, '6J66D6WN', 1000, 'Chase Bank', 'John Doe', 2147483647, 'domestic transfer', 'Savings', '', 0, '2026-11-02 11:15:24'),
+(6, 283, 'QKPS6744', 100, 'Chase Bank', 'John Doe', 2147483647, 'domestic transfer', 'Checking', '', 0, '2026-11-04 07:08:53');
+
 -- --------------------------------------------------------
 
 --
@@ -1500,6 +1564,13 @@ CREATE TABLE `kyc_applications` (
   `submitted_at` datetime NOT NULL DEFAULT current_timestamp(),
   `reviewed_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `kyc_applications`
+--
+
+INSERT INTO `kyc_applications` (`id`, `user_id`, `full_name`, `ssn`, `id_type`, `id_front`, `id_back`, `selfie_image`, `status`, `admin_remark`, `submitted_at`, `reviewed_at`) VALUES
+(1, 280, 'Steller Newman', '021-33-3333', 'National ID Card', 'kyc_front_280_1792564670_7735.png', 'kyc_back_280_1792564670_5551.jpg', 'kyc_selfie_280_1792564670_9513.png', 'pending', NULL, '2026-10-21 02:37:50', NULL);
 
 -- --------------------------------------------------------
 
@@ -2140,7 +2211,7 @@ CREATE TABLE `settings` (
 --
 
 INSERT INTO `settings` (`id`, `image`, `about_us`, `url_name`, `url_tel`, `url_email`, `trans_limit_min`, `trans_limit_max`, `livechat`, `twillio_status`, `billing_code`, `transfer`, `bank_deposit`) VALUES
-(1, 'favicon.png', '', 'Finca Unity Bank Plc', '', 'contact@fincaunitybank.com', 200, 5000000, '', 0, 1, 1, 0);
+(1, 'favicon.png', '', 'Heritage Crown Credit Union', '', 'contact@heritagecrowncu.com', 200, 5000000, '', 0, 1, 1, 0);
 
 -- --------------------------------------------------------
 
@@ -2167,6 +2238,56 @@ CREATE TABLE `temp_trans` (
   `createdAt` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
 
+--
+-- Dumping data for table `temp_trans`
+--
+
+INSERT INTO `temp_trans` (`wire_id`, `acct_id`, `trans_id`, `amount`, `bank_name`, `acct_name_id`, `acct_number`, `trans_type`, `acct_type`, `acct_country`, `acct_swift`, `acct_routing`, `acct_remarks`, `wire_status`, `trans_otp`, `createdAt`) VALUES
+(201, 283, '5JRQ95W6', 300, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, NULL, '2026-10-30 05:21:24'),
+(202, 283, '7KDWTU57', 7000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, NULL, '2026-10-30 05:53:55'),
+(203, 283, 'UE5WSY6R', 400, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, NULL, '2026-11-01 01:29:24'),
+(204, 280, '5SVVMF4P', 233, 'wwfsd', 'filler man', '11111111', 'wire transfer', 'Savings', 'Germany', '11223333', '11111111', 'ssd', 0, 0, '2026-11-01 02:01:40'),
+(205, 280, '4VW62SER', 344, 'wwfsd', 'filler man', '11111111', 'wire transfer', 'Savings', 'Brazil', '11111111', '11111111', 'sds', 0, 605298, '2026-11-01 02:36:47'),
+(206, 283, 'PKGGM7GQ', 500, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 961424, '2026-11-01 02:41:40'),
+(207, 283, '5A2526U3', 5000, 'Wells Fargo', 'Robert Johnson', '4729103859', 'domestic transfer', 'Checking', NULL, NULL, NULL, 'Family support ', 0, 776570, '2026-11-02 01:52:13'),
+(208, 280, 'CVMWVCGS', 233, 'Bank of America', 'Jane Smith', '9403810294', 'domestic transfer', 'Savings', NULL, NULL, NULL, '33', 0, 319384, '2026-11-02 10:39:36'),
+(209, 280, 'JXGRDGFL', 232, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '22', 0, 300441, '2026-11-02 10:46:19'),
+(210, 280, 'GEYNCGM8', 33, 'Bank of America', 'Jane Smith', '9403810294', 'domestic transfer', 'Savings', NULL, NULL, NULL, 'er', 0, 907660, '2026-11-02 11:06:23'),
+(211, 283, 'ZV838FAS', 700, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 763484, '2026-11-02 11:09:13'),
+(212, 283, 'AQRH8SZ9', 500, 'Wells Fargo', 'Robert Johnson', '4729103859', 'domestic transfer', 'Savings', NULL, NULL, NULL, 'Payment ', 0, 384429, '2026-11-02 11:11:45'),
+(213, 283, 'QP5JANRH', 1000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Savings', NULL, NULL, NULL, '', 0, 899586, '2026-11-02 11:14:53'),
+(214, 283, 'RKR4X69S', 20, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 758655, '2026-11-03 09:35:14'),
+(215, 283, 'Z8F5UYC3', 20, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 822566, '2026-11-03 09:46:40'),
+(216, 283, '5JAYSL89', 20000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 876195, '2026-11-03 09:46:48'),
+(217, 283, 'WLZA3ERK', 20, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 221444, '2026-11-03 10:28:51'),
+(218, 283, '3WGD3H3G', 20, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 622643, '2026-11-03 10:34:20'),
+(219, 283, 'C3AWNEY8', 20, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 739914, '2026-11-03 10:39:51'),
+(220, 283, '2ZFGPQZ6', 20, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 658811, '2026-11-03 10:46:32'),
+(221, 283, 'HXC767P2', 20, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 705548, '2026-11-03 10:51:24'),
+(222, 283, 'BMLYQSLK', 20, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 111643, '2026-11-03 10:55:24'),
+(223, 283, 'KXVNZXDV', 20, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 219549, '2026-11-03 12:46:20'),
+(224, 283, 'T3V67HWC', 20, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 553888, '2026-11-04 03:30:50'),
+(225, 283, '5RWRQAXX', 20, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 483754, '2026-11-04 05:23:06'),
+(226, 283, '5VSYZLK2', 20, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 175342, '2026-11-04 05:25:36'),
+(227, 283, '8RKNFU4N', 20, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 564777, '2026-11-04 05:34:54'),
+(228, 283, 'JY3NM8ZZ', 20, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 329209, '2026-11-04 05:37:53'),
+(229, 283, 'GGKYWAYJ', 20000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 816949, '2026-11-04 05:47:30'),
+(230, 283, 'CYCM4L98', 20000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 375064, '2026-11-04 05:49:31'),
+(231, 283, 'NMEK8CTN', 20000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 294505, '2026-11-04 05:54:17'),
+(232, 283, 'LLW4XBM2', 20000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 939552, '2026-11-04 06:22:04'),
+(233, 283, '4WE3Q9XH', 20000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 415390, '2026-11-04 06:23:43'),
+(234, 283, 'NAAUP4MR', 20000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 352369, '2026-11-04 06:44:21'),
+(235, 283, 'E25MZ5PL', 100, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 218656, '2026-11-04 06:52:13'),
+(236, 283, '65S64PAL', 100, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 911294, '2026-11-04 06:52:14'),
+(237, 283, 'PCXYGVKL', 20000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 995936, '2026-11-04 06:54:59'),
+(238, 283, '5XLZFDHH', 100, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 788906, '2026-11-04 07:08:12'),
+(239, 283, 'AGGAG6Y5', 20000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 913164, '2026-11-04 07:22:02'),
+(240, 283, 'L3TRANXF', 20000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 778813, '2026-11-04 07:23:43'),
+(241, 283, 'JKUP6KVW', 20000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 215956, '2026-11-04 09:59:29'),
+(242, 283, '4ACH6KEP', 20000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 944992, '2026-11-04 10:01:43'),
+(243, 283, 'CZMMXEU8', 20000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 343175, '2026-11-04 10:04:26'),
+(244, 283, 'SYZQAPG6', 20000, 'Chase Bank', 'John Doe', '8839201948', 'domestic transfer', 'Checking', NULL, NULL, NULL, '', 0, 357036, '2026-11-04 10:56:42');
+
 -- --------------------------------------------------------
 
 --
@@ -2191,7 +2312,15 @@ CREATE TABLE `transactions` (
 --
 
 INSERT INTO `transactions` (`trans_id`, `user_id`, `refrence_id`, `amount`, `trans_type`, `sender_name`, `description`, `trans_status`, `created_at`, `time_created`) VALUES
-(340, 277, 'P4HCMXRQ', 40000, 1, 'Bank Of America ', 'Family support', 1, '2026-10-19', '12:52');
+(340, 277, 'P4HCMXRQ', 40000, 1, 'Bank Of America ', 'Family support', 1, '2026-10-19', '12:52'),
+(341, 283, 'EBTVAQSG', 72900, 1, 'Self deposit', 'Creation of account ', 1, '2024-02-23', '11:36'),
+(342, 283, 'LKABX49T', 285000, 1, 'Nancy Farm', 'Self deposit', 1, '2024-03-12', '08:48'),
+(343, 283, 'FE92JTUC', 64800, 1, 'Nancy Farm', 'Self deposit ', 1, '2024-04-17', '10:28'),
+(344, 283, 'H6LSWTXC', 402000, 1, 'Nancy Farm', 'Self deposit', 1, '2024-06-20', '13:25'),
+(345, 284, 'HNG2ZRXT', 7390, 1, 'Self deposit', 'opening Ballance', 1, '2021-06-20', '10:17'),
+(346, 284, 'C46SGYQ9', 370000, 1, 'Progress construction company ', 'Payment of contract ', 1, '2021-09-18', '14:29'),
+(347, 284, 'L8PF64VQ', 430000, 1, 'Asia prime general contracting ', 'Payment of contract ', 1, '2022-04-09', '23:32'),
+(348, 284, 'P3YUXA28', 157000, 1, 'Al Serh Al Kabeer', 'Payment of contract', 1, '2022-05-14', '15:48');
 
 -- --------------------------------------------------------
 
@@ -2251,9 +2380,14 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `acct_username`, `firstname`, `lastname`, `image`, `acct_no`, `billing_code`, `transfer`, `acct_balance`, `avail_balance`, `loan_balance`, `acct_limit`, `limit_remain`, `acct_type`, `acct_gender`, `marital_status`, `acct_currency`, `acct_status`, `acct_email`, `acct_phone`, `acct_occupation`, `acct_dob`, `ssn`, `frontID`, `backID`, `country`, `state`, `acct_password`, `acct_pin`, `acct_otp`, `acct_cot`, `acct_imf`, `acct_tax`, `mgr_name`, `mgr_no`, `mgr_email`, `mgr_id`, `mgr_image`, `acct_address`, `createdAt`, `kyc_status`, `kyc_notes`, `kyc_submitted_at`, `kyc_reviewed_at`) VALUES
-(197, '66bd16c961042', 'Donald Hoang', 'Nguyen', '1791981158_PDFfileicon.svg.png', '9909504931', 1, 1, 19610129, 546, 0, 500000, 3799390, 'Savings', 'male', 'single', 'USD', 'active', 'Anhdonalhoang@gmail.com', '19172590054', 'Business', '1972-12-12', '', NULL, NULL, 'United States of America', 'Los Angeles', '$2y$10$idNHeJY8tKn5bzyjbhKeEewMjuTZ74a76r3t7o//BJr24CTHOQYtC', '1234', 2345, '63324', '63342', '5566', 'Nation bruce', '+19084444428', 'Nationbruce@gmail.com', '10011437564', 'account1.png', '5161 Towering oaks Ave', '2024-08-14 20:42:49', 'unsubmitted', NULL, NULL, NULL),
+(197, '66bd16c961042', 'Donald Hoang', 'Nguyen', '1791981158_PDFfileicon.svg.png', '9909504931', 1, 1, 19610129, 546, 0, 500000, 3799390, 'Savings', 'male', 'single', 'USD', 'active', 'Anhdonalhoang@gmail.com', '19172590054', 'Business', '1972-12-12', '', NULL, NULL, 'United States of America', 'Los Angeles', '$2y$10$BlFCXuvrEhdBPEln8QsAnem5XQpIQu.pKjAWG7h6oBKyAOQujPoAC', '1234', 2345, '63324', '63342', '5566', 'Nation bruce', '+19084444428', 'Nationbruce@gmail.com', '10011437564', 'account1.png', '5161 Towering oaks Ave', '2024-08-14 20:42:49', 'unsubmitted', NULL, NULL, NULL),
 (277, 'Grace1z', 'Grace', 'Luke', 'Grace1z1791989887.jpg', '9909383742', 0, 1, 240000, 0, 0, 100000, 10000, 'Checking', 'female', 'Single ', 'USD', 'hold', 'joubertyoung850@gmail.com', '8164965105', 'famer ', '1994-12-31', '0', 'null', 'null', 'United States of America', 'Missouri', '$2y$10$5C/adX.vSAQMiU28udTt8eQd3iz.1NQBcKSaPma1nfJDF1Tu08Fwq', '1234', 6677, '6390', '68920', '6389', NULL, NULL, NULL, NULL, NULL, 'Missouri  24 Missouri  Missouri 5798', '2026-10-14 10:58:07', 'unsubmitted', NULL, NULL, '2026-10-19 12:41:30'),
-(278, 'rg435dfgfg', 'varun', 'karthik', 'rg435dfgfg1792131594.jpg', '9909230165', 0, 1, 0, 0, 0, NULL, NULL, 'Savings', 'male', NULL, 'USD', 'hold', 'tahebi4400@iconcubic.com', '+919876467654', 'fghjdsdfd', '0', '0', 'null', 'null', 'South Africa', 'Tamil Nadu', '$2y$10$FrOkT6Po/s2h4P4wPbITwOJEJQdoWixNefQnxQJd37gOhqItPVL1C', '1234', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'fghj  cbe Tamil Nadu 600000', '2026-10-16 02:19:54', 'unsubmitted', NULL, NULL, NULL);
+(278, 'rg435dfgfg', 'varun', 'karthik', 'rg435dfgfg1792131594.jpg', '9909230165', 0, 1, 0, 0, 0, NULL, NULL, 'Savings', 'male', NULL, 'USD', 'hold', 'tahebi4400@iconcubic.com', '+919876467654', 'fghjdsdfd', '0', '0', 'null', 'null', 'South Africa', 'Tamil Nadu', '$2y$10$FrOkT6Po/s2h4P4wPbITwOJEJQdoWixNefQnxQJd37gOhqItPVL1C', '1234', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'fghj  cbe Tamil Nadu 600000', '2026-10-16 02:19:54', 'unsubmitted', NULL, NULL, NULL),
+(280, 'cappy', 'Steller', 'Newman', '1792564752_PDFfileicon.svg.png', '9909110562', 1, 1, 53699036, 45236548, 0, 2355640, 24565977, 'Savings', 'male', NULL, 'USD', 'active', 'cappynational@gmail.com', '23145622', 'filler', '0', '021-33-3333', 'kyc_front_280_1792564670_7735.png', 'kyc_back_280_1792564670_5551.jpg', 'United States of America', 'Ny', '$2y$10$Aeji3/8RFLhXVdvI2XZZcOI310eI2c40CDuhlBGMKhOuD1xwaTorq', '1234', NULL, '1234', '1234', '1234', NULL, NULL, NULL, NULL, NULL, 'wall street  New York Ny 001254', '2026-10-21 02:35:22', 'approved', NULL, '2026-10-21 02:37:50', '2026-10-12 23:46:41'),
+(281, 'Brandy40&&', 'Ray ', 'Barragan ', 'Brandy401792567215.jpg', '9909240665', 0, 1, 0, 0, 0, NULL, NULL, 'Savings', 'male', NULL, 'USD', 'hold', 'booneybrandy40@gmail.com', '08164937520', 'Farmer', '0', '0', 'null', 'null', 'United States of America', 'Missouri', '$2y$10$rnArYc33JAK8CF9Cgvw2VOQL2k6yX69Xfp2CNsL.l0MaYxGz1dHiu', '1234', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Missouri  24 Cameron Missouri 46190', '2026-10-21 03:20:15', 'unsubmitted', NULL, NULL, NULL),
+(282, 'Crackers', 'Crack', 'Dave', 'Crackers1792570840.jpg', '9909280112', 0, 1, 0, 0, 0, NULL, NULL, 'Savings', 'male', NULL, 'USD', 'hold', 'bonneybrandy40@gmail.com', '081649375820', 'Student ', '0', '0', 'null', 'null', 'United States of America', '79067', '$2y$10$reuyGY2OxEuhYl8jeQaF6e8LQLwu1vWkgMfYgLAIAlVydQiK0xr4O', '1234', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Missouri  24 Cameron 79067 6789', '2026-10-21 04:20:40', 'approved', NULL, NULL, '2026-10-21 04:29:13'),
+(283, 'Nancy ', 'Nancy ', 'Christabel ', 'Nancy1793259982.jpg', '9909319427', 0, 0, 823100, 0, 0, NULL, NULL, 'Savings', 'female', NULL, 'USD', 'hold', 'francischristable2@gmail.com', '(971) 417-9991', 'Mechanical engineer', '0', '0', 'null', 'null', 'United States of America', 'Atlanta Georgia ', '$2y$10$Rg6zbpMZ6XQgvia1hjPcrO1Q8l7dBoisYm.i8HU3bCMZ.G9H8mJQ6', '1412', 357036, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Atlanta Georgia  Atlanta Georgia  Atlanta Georgia  Atlanta Georgia  Atlanta Georgia ', '2026-10-29 03:46:22', 'approved', NULL, NULL, '2026-11-06 05:59:38'),
+(284, 'chenj1001', 'Chen', 'jim', 'chenj10011793982211.jpg', '9909961676', 0, 0, 964390, 0, 0, NULL, NULL, 'Savings', 'male', NULL, 'USD', 'hold', 'jimchen153@gmail.com', '+14055195440', 'contractor ', '0', '0', 'null', 'null', 'United States of America', 'Tennessee ', '$2y$10$3oGstwoCPVmP5NhWBDqi6OAYHRmVZ0TV2yR8grQM.gjBEI4kA4v7.', '1700', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '134 N Main St, Memphis, TN 3810 home Memphis  Tennessee  38103', '2026-11-06 11:23:31', 'unsubmitted', NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -2294,6 +2428,13 @@ CREATE TABLE `wire_transfer` (
   `createdAt` datetime NOT NULL DEFAULT current_timestamp(),
   `time_created` varchar(20) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
+
+--
+-- Dumping data for table `wire_transfer`
+--
+
+INSERT INTO `wire_transfer` (`wire_id`, `acct_id`, `refrence_id`, `amount`, `bank_name`, `acct_name`, `acct_number`, `trans_type`, `acct_type`, `acct_country`, `acct_swift`, `acct_routing`, `acct_remarks`, `wire_status`, `createdAt`, `time_created`) VALUES
+(112, 280, 'QMCLB48U', 344, 'wwfsd', 'filler man', '11111111', 'wire transfer', 'Savings', 'Brazil', '11111111', '11111111', 'sds', 0, '2026-11-01 02:37:20', NULL);
 
 -- --------------------------------------------------------
 
@@ -2411,7 +2552,8 @@ ALTER TABLE `transactions`
 -- Indexes for table `users`
 --
 ALTER TABLE `users`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_users_acct_email` (`acct_email`);
 
 --
 -- Indexes for table `v_bank`
@@ -2445,7 +2587,7 @@ ALTER TABLE `admin`
 -- AUTO_INCREMENT for table `audit_logs`
 --
 ALTER TABLE `audit_logs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1310;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1361;
 
 --
 -- AUTO_INCREMENT for table `card`
@@ -2475,13 +2617,13 @@ ALTER TABLE `deposit`
 -- AUTO_INCREMENT for table `domestic_transfer`
 --
 ALTER TABLE `domestic_transfer`
-  MODIFY `dom_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `dom_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `kyc_applications`
 --
 ALTER TABLE `kyc_applications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `list_banks`
@@ -2511,19 +2653,19 @@ ALTER TABLE `settings`
 -- AUTO_INCREMENT for table `temp_trans`
 --
 ALTER TABLE `temp_trans`
-  MODIFY `wire_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=201;
+  MODIFY `wire_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=245;
 
 --
 -- AUTO_INCREMENT for table `transactions`
 --
 ALTER TABLE `transactions`
-  MODIFY `trans_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=341;
+  MODIFY `trans_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=349;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=279;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=285;
 
 --
 -- AUTO_INCREMENT for table `v_bank`
@@ -2535,7 +2677,7 @@ ALTER TABLE `v_bank`
 -- AUTO_INCREMENT for table `wire_transfer`
 --
 ALTER TABLE `wire_transfer`
-  MODIFY `wire_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=112;
+  MODIFY `wire_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=113;
 
 --
 -- AUTO_INCREMENT for table `withdrawal`
