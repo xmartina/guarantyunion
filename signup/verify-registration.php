@@ -14,6 +14,23 @@ $conn = dbConnect();
 $pageName  = "Registration";
 require_once './layout/header.php';
 
+// Countries available at signup (admin-managed via Admin > Settings > Signup Countries).
+// Falls back to the original hardcoded list if the countries table does not exist yet.
+$signup_countries = [
+    'United States of America', 'United Kingdom', 'Canada', 'Australia',
+    'Germany', 'France', 'Switzerland', 'Singapore', 'United Arab Emirates',
+    'Japan', 'Brazil', 'South Africa', 'Other',
+];
+try {
+    $signup_countries_stmt = $conn->query("SELECT country_name FROM countries WHERE status = 'active' ORDER BY country_name = 'United States of America' DESC, country_name");
+    $db_signup_countries = $signup_countries_stmt->fetchAll(PDO::FETCH_COLUMN);
+    if (!empty($db_signup_countries)) {
+        $signup_countries = $db_signup_countries;
+    }
+} catch (Exception $e) {
+    // countries table not created yet (run safe_update_banks_countries.sql) — fallback list used
+}
+
 // Initialize email classes
 $email_message = new message();
 $sendMail = new emailMessage();
@@ -1106,19 +1123,10 @@ if(isset($_POST['regSubmit'])){
                             <i class="fas fa-earth-americas field-icon"></i>
                             <select id="country" name="country" required>
                                 <option value="">Select Country</option>
-                                <option value="United States of America" selected>United States of America</option>
-                                <option value="United Kingdom">United Kingdom</option>
-                                <option value="Canada">Canada</option>
-                                <option value="Australia">Australia</option>
-                                <option value="Germany">Germany</option>
-                                <option value="France">France</option>
-                                <option value="Switzerland">Switzerland</option>
-                                <option value="Singapore">Singapore</option>
-                                <option value="United Arab Emirates">United Arab Emirates</option>
-                                <option value="Japan">Japan</option>
-                                <option value="Brazil">Brazil</option>
-                                <option value="South Africa">South Africa</option>
-                                <option value="Other">Other International</option>
+                                <?php foreach ($signup_countries as $signup_country):
+                                    $is_default = (strcasecmp($signup_country, 'United States of America') === 0); ?>
+                                    <option value="<?=htmlspecialchars($signup_country)?>" <?= $is_default ? 'selected' : '' ?>><?=htmlspecialchars($signup_country)?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                         <div class="input-error-msg">Please select your country</div>

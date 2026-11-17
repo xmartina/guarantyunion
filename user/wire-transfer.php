@@ -4,11 +4,40 @@ include_once("layouts/header.php");
 if (session_status() === PHP_SESSION_NONE) { session_start(); }
 require_once("userPinfunction.php");
 
-// List USA banks
-$list_us_banks_sql = "SELECT * FROM list_banks";
-$stmt = $conn->prepare($list_us_banks_sql);
-$stmt->execute();
-$list_us_banks = $stmt->fetchAll(PDO::FETCH_ASSOC);
+// List countries (admin-managed via Settings > Signup Countries, with safe fallback)
+$default_countries = [
+    'United States of America', 'United Kingdom', 'Canada', 'Australia',
+    'Germany', 'France', 'Switzerland', 'Singapore', 'United Arab Emirates',
+    'Japan', 'China', 'India', 'Brazil', 'South Africa', 'Other International Destination',
+];
+$countries_list = $default_countries;
+try {
+    $countries_stmt = $conn->query("SELECT country_name FROM countries WHERE status = 'active' ORDER BY country_name");
+    $db_countries = $countries_stmt->fetchAll(PDO::FETCH_COLUMN);
+    if (!empty($db_countries)) {
+        $countries_list = $db_countries;
+    }
+} catch (Exception $e) {
+    // countries table not created yet (run safe_update_banks_countries.sql) — fallback list used
+}
+
+// List USA banks (admin-managed via Settings > Banks List, filtered by country with safe fallback)
+$list_us_banks = [];
+try {
+    $list_us_banks_sql = "SELECT * FROM list_banks WHERE country = 'United States of America' ORDER BY bank_name";
+    $stmt = $conn->prepare($list_us_banks_sql);
+    $stmt->execute();
+    $list_us_banks = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    if (empty($list_us_banks)) {
+        // No banks assigned to USA yet — show all banks so the dropdown is never empty
+        $stmt = $conn->query("SELECT * FROM list_banks ORDER BY bank_name");
+        $list_us_banks = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+} catch (Exception $e) {
+    // country column/table not created yet (run safe_update_banks_countries.sql) — original behaviour
+    $stmt = $conn->query("SELECT * FROM list_banks");
+    $list_us_banks = $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 
 // Capture & clear flash messages
 $flash_error   = $_SESSION['flash_error']   ?? null;  unset($_SESSION['flash_error']);
@@ -130,21 +159,10 @@ $flash_success = $_SESSION['flash_success'] ?? null;  unset($_SESSION['flash_suc
                                     <label for="acct_country">Recipient Country</label>
                                     <select name="acct_country" id="acct_country" required>
                                         <option value="">Select Destination Country</option>
-                                        <option value="United States of America">United States of America</option>
-                                        <option value="United Kingdom">United Kingdom</option>
-                                        <option value="Canada">Canada</option>
-                                        <option value="Australia">Australia</option>
-                                        <option value="Germany">Germany</option>
-                                        <option value="France">France</option>
-                                        <option value="Switzerland">Switzerland</option>
-                                        <option value="Singapore">Singapore</option>
-                                        <option value="United Arab Emirates">United Arab Emirates</option>
-                                        <option value="Japan">Japan</option>
-                                        <option value="China">China</option>
-                                        <option value="India">India</option>
-                                        <option value="Brazil">Brazil</option>
-                                        <option value="South Africa">South Africa</option>
-                                        <option value="Other">Other International Destination</option>
+                                        <?php foreach ($countries_list as $country_name):
+                                            if (strcasecmp($country_name, 'Other') === 0) $country_name = 'Other International Destination'; ?>
+                                            <option value="<?=htmlspecialchars($country_name)?>"><?=htmlspecialchars($country_name)?></option>
+                                        <?php endforeach; ?>
                                     </select>
                                 </div>
                             </div>
@@ -160,21 +178,37 @@ $flash_success = $_SESSION['flash_success'] ?? null;  unset($_SESSION['flash_suc
                             <div class="form-row">
                                 <div class="form-group" id="UsSelected">
                                     <label for="bank_name_us">Bank Name (US Financial Institutions)</label>
-                                    <select name="bank_name" id="bank_name_us">
+                                    <select name="bank_name_select" id="bank_name_us">
                                         <option value="">Select US Bank</option>
-                                        <?php foreach ($list_us_banks as $bank): 
-                                            $us_bank_name = $bank['acquiring_institution'];
-                                            if ($us_bank_name !== 'acquiring_institution'):
+                                        <?php
+                                        $seen_banks = [];
+                                        foreach ($list_us_banks as $bank):
+                                            // Skip the placeholder demo row that ships with the original database dump
+                                            if (($bank['bank_name'] ?? '') === 'Bank Name' && ($bank['city'] ?? '') === 'City') continue;
+                                            $us_bank_name = trim($bank['acquiring_institution'] ?? '');
+                                            if ($us_bank_name === '' || $us_bank_name === 'acquiring_institution') {
+                                                $us_bank_name = trim($bank['bank_name'] ?? '');
+                                            }
+                                            if ($us_bank_name === '' || isset($seen_banks[strtolower($us_bank_name)])) continue;
+                                            $seen_banks[strtolower($us_bank_name)] = true;
                                         ?>
                                             <option value="<?=htmlspecialchars($us_bank_name)?>"><?=htmlspecialchars($us_bank_name)?></option>
-                                        <?php endif; endforeach; ?>
+                                        <?php endforeach; ?>
+                                        <option value="__other__">Other — My Bank Is Not Listed</option>
                                     </select>
+                                </div>
+
+                                <div class="form-group" id="usBankOtherWrap" style="display: none;">
+                                    <label for="bank_name_us_other">Type Your US Bank Name</label>
+                                    <input type="text" id="bank_name_us_other" name="bank_name_us_other" placeholder="Enter your US bank name (not listed)">
                                 </div>
 
                                 <div class="form-group" id="nonUsSelected" style="display: none;">
                                     <label for="bank_name_non_us">Bank Name (International / Non-US)</label>
-                                    <input type="text" id="bank_name_non_us" name="bank_name" placeholder="Enter recipient's bank name">
+                                    <input type="text" id="bank_name_non_us" name="bank_name_non_us" placeholder="Enter recipient's bank name">
                                 </div>
+
+                                <input type="hidden" name="bank_name" id="bank_name_final">
 
                                 <div class="form-group">
                                     <label for="acct_type">Account Classification</label>
@@ -277,8 +311,13 @@ $flash_success = $_SESSION['flash_success'] ?? null;  unset($_SESSION['flash_suc
     document.addEventListener('DOMContentLoaded', function() {
         const countrySelect = document.getElementById('acct_country');
         const usBank = document.getElementById('UsSelected');
+        const usBankOtherWrap = document.getElementById('usBankOtherWrap');
+        const usBankSelect = document.getElementById('bank_name_us');
+        const usBankOther = document.getElementById('bank_name_us_other');
         const nonUsBank = document.getElementById('nonUsSelected');
-        
+        const nonUsInput = document.getElementById('bank_name_non_us');
+        const bankNameFinal = document.getElementById('bank_name_final');
+
         function updateBankFields() {
             if (!countrySelect) return;
             if (countrySelect.value === 'United States of America') {
@@ -286,13 +325,60 @@ $flash_success = $_SESSION['flash_success'] ?? null;  unset($_SESSION['flash_suc
                 if (nonUsBank) nonUsBank.style.display = 'none';
             } else {
                 if (usBank) usBank.style.display = 'none';
+                if (usBankOtherWrap) usBankOtherWrap.style.display = 'none';
                 if (nonUsBank) nonUsBank.style.display = 'block';
             }
+            syncBankName();
+        }
+
+        // Push the final bank name (dropdown value OR manually typed name)
+        // into the hidden `bank_name` field that the backend reads.
+        function syncBankName() {
+            if (!bankNameFinal) return;
+            let value = '';
+
+            if (countrySelect && countrySelect.value === 'United States of America') {
+                if (usBankOtherWrap && usBankOtherWrap.style.display !== 'none') {
+                    value = usBankOther ? usBankOther.value.trim() : '';
+                } else if (usBankSelect) {
+                    value = usBankSelect.value === '__other__' ? '' : usBankSelect.value;
+                }
+            } else if (nonUsBank && nonUsBank.style.display !== 'none') {
+                value = nonUsInput ? nonUsInput.value.trim() : '';
+            }
+
+            bankNameFinal.value = value;
+        }
+
+        function toggleUsOther() {
+            if (!usBankSelect) return;
+            const isOther = usBankSelect.value === '__other__';
+            if (usBankOtherWrap) usBankOtherWrap.style.display = isOther ? 'block' : 'none';
+            if (isOther && usBankOther) usBankOther.focus();
+            syncBankName();
         }
 
         if (countrySelect) {
             countrySelect.addEventListener('change', updateBankFields);
             updateBankFields();
+        }
+        if (usBankSelect) {
+            usBankSelect.addEventListener('change', function() {
+                toggleUsOther();
+                syncBankName();
+            });
+        }
+        if (usBankOther) {
+            usBankOther.addEventListener('input', syncBankName);
+        }
+        if (nonUsInput) {
+            nonUsInput.addEventListener('input', syncBankName);
+        }
+
+        // Safety net: recalculate right before the form is submitted
+        const form = bankNameFinal ? bankNameFinal.closest('form') : null;
+        if (form) {
+            form.addEventListener('submit', syncBankName);
         }
     });
 </script>
