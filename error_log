@@ -48,3 +48,13 @@ Stack trace:
 [02-Jul-2023 11:01:20 UTC] PHP Notice:  session_start(): A session had already been started - ignoring in /home/credqvkh/dashboard.creditmonument.online/pin.php on line 37
 [05-Jul-2023 10:10:04 UTC] PHP Notice:  session_start(): A session had already been started - ignoring in /home/credqvkh/dashboard.creditmonument.online/pin.php on line 37
 [05-Jul-2023 10:42:49 UTC] PHP Notice:  session_start(): A session had already been started - ignoring in /home/credqvkh/dashboard.creditmonument.online/pin.php on line 37
+[18-Dec-2026 08:51:40 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[18-Dec-2026 08:51:40 UTC] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/limdahol/guarantyunion.com/include/userFunction.php:220
+Stack trace:
+#0 /home/limdahol/guarantyunion.com/include/userFunction.php(173): userDetails()
+#1 /home/limdahol/guarantyunion.com/include/loginFunction.php(6): require_once('/home/limdahol/...')
+#2 /home/limdahol/guarantyunion.com/member-portal.php(3): require_once('/home/limdahol/...')
+#3 {main}
+  thrown in /home/limdahol/guarantyunion.com/include/userFunction.php on line 220
+[18-Dec-2026 08:56:54 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[18-Dec-2026 08:56:54 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226

@@ -34,3 +34,9 @@
 [06-Jul-2023 01:55:54 UTC] PHP Notice:  Undefined variable: confirm_ssn in /home/credqvkh/dashboard.creditmonument.online/signup/verify-registration.php on line 37
 [06-Jul-2023 01:58:13 UTC] PHP Notice:  Undefined variable: ssn in /home/credqvkh/dashboard.creditmonument.online/signup/verify-registration.php on line 37
 [06-Jul-2023 01:58:13 UTC] PHP Notice:  Undefined variable: confirm_ssn in /home/credqvkh/dashboard.creditmonument.online/signup/verify-registration.php on line 37
+[18-Dec-2026 08:57:22 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[18-Dec-2026 08:57:22 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[18-Dec-2026 08:57:24 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[18-Dec-2026 08:57:24 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[18-Dec-2026 08:57:25 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[18-Dec-2026 08:57:25 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226

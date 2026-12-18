@@ -67,9 +67,9 @@ function translator_script(){
 
 function dbConnect(){
     $servername = "localhost";
-    $username = "norwegia_luminouscapitalplc";//DATABASE USERNAME
-    $password = "luminouscapitalplc";//DATABASE PASSWORD
-    $database = "norwegia_luminouscapitalplc";//DATABASE NAME
+    $username = "limdahol_guarantyunion";//DATABASE USERNAME
+    $password = "guarantyunion";//DATABASE PASSWORD
+    $database = "limdahol_guarantyunion";//DATABASE NAME
     $dns = "mysql:host=$servername;dbname=$database";
 
     try {
