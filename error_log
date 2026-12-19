@@ -58,3 +58,15 @@ Stack trace:
   thrown in /home/limdahol/guarantyunion.com/include/userFunction.php on line 220
 [18-Dec-2026 08:56:54 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
 [18-Dec-2026 08:56:54 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[18-Dec-2026 11:28:11 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[18-Dec-2026 11:28:11 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[18-Dec-2026 13:28:49 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[18-Dec-2026 13:28:49 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[18-Dec-2026 15:52:32 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[18-Dec-2026 15:52:32 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[18-Dec-2026 20:04:05 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[18-Dec-2026 20:04:05 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[18-Dec-2026 21:35:00 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[18-Dec-2026 21:35:00 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[19-Dec-2026 10:14:20 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[19-Dec-2026 10:14:20 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226

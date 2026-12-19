@@ -1,9 +1,9 @@
 <?php
 error_reporting(E_ALL);
 ini_set('display_errors', 0);
-define("WEB_TITLE","Luminous Capital PLC"); // Change Bank Name
-define("WEB_URL","https://luminouscapitalplc.com"); // Change No "/" Ending splash
-define("WEB_EMAIL","info@luminouscapitalplc.com"); // Change Your Website Email
+define("WEB_TITLE","Guaranty Union PLC"); // Change Bank Name
+define("WEB_URL","https://guarantyunion.com"); // Change No "/" Ending splash
+define("WEB_EMAIL","info@guarantyunion.com"); // Change Your Website Email
 
 if (!defined('BASE_PATH')) {
     define('BASE_PATH', dirname(__DIR__) . '/');
@@ -29,9 +29,9 @@ $siteAddress = "";
 // ─────────────────────────────────────────────────────────────────────────────
 // SMTP EMAIL SETTINGS — update these values to match your mail server / host
 // ─────────────────────────────────────────────────────────────────────────────
-define("SMTP_HOST", "mail.luminouscapitalplc.com");   // Your SMTP host / mail server
+define("SMTP_HOST", "mail.guarantyunion.com");   // Your SMTP host / mail server
 define("SMTP_PORT", 587);                          // Port: 465 (SSL) | 587 (TLS)
-define("SMTP_USER", "info@luminouscapitalplc.com");    // SMTP login username / email
+define("SMTP_USER", "info@guarantyunion.com");    // SMTP login username / email
 define("SMTP_PASS", "mYbnkPass@874G4");    // SMTP password — keep this private
 define("SMTP_ENC",  "tls");                        // Encryption: "ssl" or "tls"
 define("SMTP_FROM_NAME", WEB_TITLE);               // Sender display name (uses site name)

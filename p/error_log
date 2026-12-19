@@ -1,2 +1,20 @@
 [24-Dec-2022 09:22:17 UTC] PHP Warning:  include_once(/front/footer.php): failed to open stream: No such file or directory in /home/westcred/online.westcreditbank.com/p/working-capital-loans.php on line 125
 [24-Dec-2022 09:22:17 UTC] PHP Warning:  include_once(): Failed opening '/front/footer.php' for inclusion (include_path='.:/opt/alt/php73/usr/share/pear') in /home/westcred/online.westcreditbank.com/p/working-capital-loans.php on line 125
+[18-Dec-2026 19:27:51 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[18-Dec-2026 19:27:51 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[18-Dec-2026 21:58:59 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[18-Dec-2026 21:58:59 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[19-Dec-2026 04:34:28 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[19-Dec-2026 04:34:28 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[19-Dec-2026 11:52:04 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[19-Dec-2026 11:52:04 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[19-Dec-2026 12:45:03 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[19-Dec-2026 12:45:03 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[19-Dec-2026 15:33:58 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[19-Dec-2026 15:33:58 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[19-Dec-2026 15:53:53 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[19-Dec-2026 15:53:53 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
+[19-Dec-2026 15:53:53 UTC] PHP Warning:  include_once(/front/footer.php): Failed to open stream: No such file or directory in /home/limdahol/guarantyunion.com/p/working-capital-loans.php on line 125
+[19-Dec-2026 15:53:53 UTC] PHP Warning:  include_once(): Failed opening '/front/footer.php' for inclusion (include_path='.:/opt/alt/php84/usr/share/pear:/opt/alt/php84/usr/share/php:/usr/share/pear:/usr/share/php') in /home/limdahol/guarantyunion.com/p/working-capital-loans.php on line 125
+[19-Dec-2026 18:44:23 UTC] PHP Warning:  Undefined array key "acct_no" in /home/limdahol/guarantyunion.com/include/userFunction.php on line 218
+[19-Dec-2026 18:44:23 UTC] PHP Warning:  Trying to access array offset on false in /home/limdahol/guarantyunion.com/include/userFunction.php on line 226
