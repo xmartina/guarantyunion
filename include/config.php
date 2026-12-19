@@ -32,7 +32,7 @@ $siteAddress = "";
 define("SMTP_HOST", "mail.guarantyunion.com");   // Your SMTP host / mail server
 define("SMTP_PORT", 587);                          // Port: 465 (SSL) | 587 (TLS)
 define("SMTP_USER", "info@guarantyunion.com");    // SMTP login username / email
-define("SMTP_PASS", "mYbnkPass@874G4");    // SMTP password — keep this private
+define("SMTP_PASS", "&thisGood22");    // SMTP password — keep this private
 define("SMTP_ENC",  "tls");                        // Encryption: "ssl" or "tls"
 define("SMTP_FROM_NAME", WEB_TITLE);               // Sender display name (uses site name)
 
@@ -41,8 +41,8 @@ define("SMTP_FROM_NAME", WEB_TITLE);               // Sender display name (uses 
 // Get your free keys at: https://www.google.com/recaptcha/admin/create
 // Choose "reCAPTCHA v2 → I'm not a robot"
 // ─────────────────────────────────────────────────────────────────────────────
-define("RECAPTCHA_SITE_KEY",   "6LeLFiMuAAAAAKNQfyJcKjbFttNIpmLZWHGPyg9y");   // Public site key  (used in HTML)
-define("RECAPTCHA_SECRET_KEY", "6LeLFiMuAAAAABD5sMH6R2toCuFP9j1BQnePduV2"); // Private secret key (used server-side)
+define("RECAPTCHA_SITE_KEY",   "6LcDDUwuAAAAAFgyfX_B2yiyR5BbcRrmqplZdH2h");   // Public site key  (used in HTML)
+define("RECAPTCHA_SECRET_KEY", "6LcDDUwuAAAAABnQSBH9_ZUk8m80YgamTsc9Fnsy"); // Private secret key (used server-side)
 
 
 
